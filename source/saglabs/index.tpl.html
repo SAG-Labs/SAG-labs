@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAG Labs</title>
+<meta name="description" content="SAG Labs makes Antinfo, a private, fast browser for the Mac, and Rust Engine, a web rendering engine built from scratch.">
+<link rel="canonical" href="https://saglabs.dev/">
+<meta name="theme-color" content="#0f0f12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SAG Labs">
+<meta property="og:title" content="SAG Labs">
+<meta property="og:description" content="Building the browser, from the engine up. Makers of Antinfo, coming soon for Mac.">
+<meta property="og:url" content="https://saglabs.dev/">
+<meta property="og:image" content="https://saglabs.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0f0f12;--bg2:#15151a;--card:#1b1b21;--ink:#f3f3f5;--ink2:#bdbdc6;--ink3:#9d9da6;--line:rgba(255,255,255,.09);--coral:#ff5e62;--sky:#a1c4fd;--gold:#fbc531;
+--hf:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--bf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+svg.icon{flex:none;vertical-align:middle}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--hf);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:-.03em}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:17px;line-height:1.3;letter-spacing:-.005em}
+p{margin:0}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:36em;margin-top:20px}
+.note{font-size:13px;color:var(--ink3);margin-top:12px}
+.kick{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:15px;margin-bottom:18px}
+.kick svg{color:var(--coral)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);padding:6px 12px 6px 10px;border-radius:999px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,94,98,.18)}
+.pill.cool i{background:var(--sky);box-shadow:0 0 0 4px rgba(161,196,253,.18)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.main{background:var(--ink);color:#111114}
+.btn.ghost{color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+.btn:hover{filter:brightness(1.08)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* top */
+.top{position:relative;overflow:hidden;background:
+ radial-gradient(55% 75% at 0% 0%,rgba(255,94,98,.30),transparent 70%),
+ radial-gradient(50% 65% at 100% 30%,rgba(161,196,253,.22),transparent 70%),
+ radial-gradient(60% 60% at 45% 115%,rgba(251,197,49,.16),transparent 70%),var(--bg);padding-block:0}
+nav{display:flex;align-items:center;gap:24px;padding-block:22px;max-width:1240px;margin-inline:auto}
+nav .links{display:flex;align-items:center;gap:4px;margin-left:auto;margin-right:-12px}
+nav .links a{flex:none;text-decoration:none;color:var(--ink2);font-size:15px;padding:10px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+nav .links a svg{width:15px;height:15px}
+.hero{max-width:1240px;margin-inline:auto;padding-block:clamp(48px,8vw,120px) clamp(64px,9vw,128px)}
+.heromark{display:block;width:min(720px,88%);height:auto;margin:clamp(28px,4vw,44px) 0 clamp(44px,6vw,80px);filter:drop-shadow(0 12px 40px rgba(0,0,0,.45))}
+.herorow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end;padding-top:clamp(28px,3.5vw,44px);border-top:1px solid var(--line)}
+.herorow h1{font-size:clamp(38px,4.6vw,64px);max-width:11em}
+.herorow .lede{margin-top:0}
+.herorow .cta{margin-top:24px}
+
+/* projects */
+.proj{display:grid;gap:28px;margin-top:clamp(40px,5vw,64px)}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center;border-radius:20px;border:1px solid rgba(255,255,255,.1);padding:clamp(24px,3.6vw,48px);overflow:hidden;position:relative}
+.card.ai{background:linear-gradient(160deg,color-mix(in srgb,#ff5e62 24%,#141417) 0%,color-mix(in srgb,#a1c4fd 16%,#141417) 55%,color-mix(in srgb,#fbc531 18%,#141417) 100%)}
+.card.re{background:var(--card);grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.card .logo{height:clamp(52px,5vw,68px);width:auto;display:block;margin:18px 0 6px}
+.card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.02em;margin-top:18px}
+.card .txt>p{color:#cfcfd6;font-size:16px;margin-top:12px;max-width:32em}
+.card.re .txt>p{color:var(--ink2)}
+.ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;color:#d7d7de;font-size:15px}
+.ticks svg{color:var(--sky);margin-top:3px}
+.card.re .ticks li{color:var(--ink2)}
+.ticks q{quotes:none;color:var(--ink)}
+.card .cta{margin-top:28px}
+
+/* drawn window, shared with antinfo.saglabs.dev */
+{{p:window.css}}
+.card .shot{width:118%}
+.card .win{font-size:1.52cqw}
+
+/* rust engine pipeline */
+.pipe{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.pipe li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:#131317;border:1px solid var(--line)}
+.pipe li b{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--sky)}
+.pipe li span{font-size:15px;font-weight:600}
+.pipe li small{display:block;font-size:13px;font-weight:400;color:var(--ink3);margin-top:1px}
+.pipe li code{font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink3);background:rgba(255,255,255,.05);border-radius:6px;padding:6px 8px;white-space:nowrap}
+.pipe li:last-child{background:linear-gradient(100deg,color-mix(in srgb,#ff5e62 18%,#131317),color-mix(in srgb,#fbc531 14%,#131317));border-color:rgba(255,255,255,.14)}
+.pipe li:last-child b{color:var(--gold)}
+
+/* how */
+.sec2{background:var(--bg2)}
+.head{max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px;margin-top:clamp(40px,5vw,64px)}
+.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px;align-content:start}
+.item svg{grid-row:span 2;margin-top:1px;color:var(--sky)}
+.item p{color:var(--ink2);font-size:15px;line-height:1.55}
+
+/* end */
+.end{position:relative;overflow:hidden;background:
+ radial-gradient(50% 80% at 10% 100%,rgba(255,94,98,.30),transparent 70%),
+ radial-gradient(50% 80% at 90% 0%,rgba(161,196,253,.24),transparent 70%),
+ radial-gradient(40% 60% at 60% 100%,rgba(251,197,49,.18),transparent 70%),#141417;text-align:center}
+.end .in{max-width:760px}
+.end .lede{margin-inline:auto}
+.end .cta{justify-content:center}
+.end .logo{height:clamp(64px,9vw,104px);width:auto;margin-bottom:28px}
+footer{padding:28px max(5vw,16px);color:var(--ink3);font-size:14px;border-top:1px solid var(--line);background:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+footer .mark{height:20px;width:auto;display:block;opacity:.75}
+footer nav{all:unset;display:flex;gap:20px}
+footer a{text-decoration:none;color:var(--ink2)}
+footer a:hover{color:var(--ink)}
+
+@media(max-width:980px){
+ .card,.card.re{grid-template-columns:minmax(0,1fr)}
+ .card.re .pipe{order:2}
+ .card .shot{width:100%}
+ .herorow{grid-template-columns:minmax(0,1fr);align-items:start}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ nav .links a.hide-s{display:none}
+ .ntp .hints{display:none}
+ .pipe li{grid-template-columns:40px minmax(0,1fr)}
+ .pipe li b{width:40px;height:40px}
+ .pipe li code{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.btn,nav .links a{transition:background .15s,filter .15s}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <nav aria-label="Main">
+  <div class="links">
+   <a class="hide-s" href="#projects">Projects</a><a class="hide-s" href="#how">How we build</a><a href="https://antinfo.saglabs.dev/">Antinfo{{i:arrow-up-right}}</a>
+  </div>
+ </nav>
+ <div class="hero">
+  <p class="pill"><i></i>Now building: Antinfo, coming soon for Mac</p>
+  <img class="heromark" src="sag-labs.svg" alt="SAG Labs" width="231" height="60">
+  <div class="herorow">
+   <h1>Building the browser, from the engine up.</h1>
+   <div>
+    <p class="lede">SAG Labs makes Antinfo, a private, fast browser for the Mac, and Rust Engine, a web rendering engine written from scratch to learn how browsers really work.</p>
+    <div class="cta">
+     <a class="btn main" href="https://antinfo.saglabs.dev/">Meet Antinfo {{i:arrow-right}}</a>
+     <a class="btn ghost" href="#projects">See the projects</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="projects">
+ <div class="in">
+  <div class="head">
+   <p class="kick">{{i:layers}}Projects</p>
+   <h2>What we're working on.</h2>
+  </div>
+  <div class="proj">
+
+   <article class="card ai" aria-labelledby="antinfo-name">
+    <div class="txt">
+     <p class="pill"><i></i>Coming soon for Mac</p>
+     <img class="logo" src="antinfo-logo.svg" alt="" width="944" height="478">
+     <h3 id="antinfo-name">Antinfo, a private, fast browser for your Mac.</h3>
+     <p>Antinfo keeps your browsing on your computer, stops trackers before they load, and puts your tabs in a calm sidebar. No account, no clutter, and every setting explained in plain English.</p>
+     <ul class="ticks">
+      <li>{{i:shield-check}}<span>Trackers are blocked inside the web engine, so the request is never made</span></li>
+      <li>{{i:sparkles}}<span><q>100% private, on-device AI.</q> Ask any page a question with a model on your own Mac</span></li>
+      <li>{{i:layout-grid}}<span>Split View, Web Panels, tab groups, and features you can uninstall</span></li>
+     </ul>
+     <div class="cta">
+      <a class="btn main" href="https://antinfo.saglabs.dev/">Visit antinfo.saglabs.dev {{i:arrow-right}}</a>
+     </div>
+    </div>
+    <figure class="shot" role="img" aria-label="The Antinfo window: tabs in a colored sidebar on the left, the address bar on top, and the new tab page with a large clock.">
+{{p:window.html}}    </figure>
+   </article>
+
+   <article class="card re" aria-labelledby="engine-name">
+    <ol class="pipe" aria-label="How Rust Engine turns a page into a picture">
+     <li><b>{{i:file-code}}</b><span>Read the HTML<small>Parsed by hand into a tree of elements</small></span><code>dom</code></li>
+     <li><b>{{i:braces}}</b><span>Read the CSS<small>Its own parser for selectors and rules</small></span><code>css</code></li>
+     <li><b>{{i:list-tree}}</b><span>Match styles<small>Every element gets its final style</small></span><code>style</code></li>
+     <li><b>{{i:layout-dashboard}}</b><span>Lay out the page<small>Boxes, margins, padding and wrapped text</small></span><code>layout</code></li>
+     <li><b>{{i:brush}}</b><span>Paint<small>A display list, drawn into an image</small></span><code>paint</code></li>
+    </ol>
+    <div class="txt">
+     <p class="pill cool"><i></i>Experiment</p>
+     <h3 id="engine-name">Rust Engine</h3>
+     <p>A web rendering engine built from scratch. It reads HTML and CSS with parsers written by hand, works out each element's style and layout, and paints the page into an image. It began in Python and is now written in Rust.</p>
+     <p>It's an experiment in how browsers actually work, and not something to install.</p>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="band sec2" id="how">
+ <div class="in">
+  <div class="head">
+   <p class="kick">{{i:compass}}How we build</p>
+   <h2>Software that stays on your side.</h2>
+  </div>
+  <div class="grid">
+   <div class="item">{{i:shield}}<h3>Private by default</h3><p>No network request you didn't choose, and the sites you visit are never sent to anyone. This website has no cookies, analytics or outside fonts either.</p></div>
+   <div class="item">{{i:message-circle}}<h3>Plain English</h3><p>Every setting comes with a short, plain explanation of what it does, so nobody has to guess.</p></div>
+   <div class="item">{{i:laptop}}<h3>Native to the Mac</h3><p>The Mac's own WebKit engine, its keychain and Touch ID, and the shortcuts you already know.</p></div>
+   <div class="item">{{i:file-text}}<h3>Open at launch</h3><p>When Antinfo launches, its code will be published under the GNU GPL, so anyone can check exactly what it does.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band end" id="soon">
+ <div class="in">
+  <img class="logo" src="antinfo-logo.svg" alt="Antinfo by SAG Labs" width="944" height="478">
+  <h2>Antinfo is coming soon for Mac.</h2>
+  <p class="lede">See what it does, from tracker blocking to on-device AI, on its own website.</p>
+  <div class="cta"><a class="btn main" href="https://antinfo.saglabs.dev/">Visit antinfo.saglabs.dev {{i:arrow-right}}</a></div>
+ </div>
+</section>
+
+<footer><div class="in"><a href="./"><img class="mark" src="sag-labs.svg" alt="SAG Labs" width="231" height="60"></a><nav aria-label="Footer"><a href="https://antinfo.saglabs.dev/">Antinfo</a><span>© 2026 SAG Labs</span></nav></div></footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

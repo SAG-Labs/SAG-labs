@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antinfo: a private, fast browser for your Mac</title>
+<meta name="description" content="Antinfo is a private, fast browser for the Mac from SAG Labs. It blocks trackers inside the web engine, puts your tabs in a calm sidebar, and lets you uninstall the features you don't need. Coming soon.">
+<link rel="canonical" href="https://antinfo.saglabs.dev/">
+<meta name="theme-color" content="#0f0f12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Antinfo">
+<meta property="og:title" content="Antinfo: a private, fast browser for your Mac">
+<meta property="og:description" content="Trackers stopped before they load, tabs that sleep, and on-device AI. Coming soon for Mac.">
+<meta property="og:url" content="https://antinfo.saglabs.dev/">
+<meta property="og:image" content="https://antinfo.saglabs.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0f0f12;--bg2:#15151a;--card:#1b1b21;--ink:#f3f3f5;--ink2:#bdbdc6;--ink3:#9d9da6;--line:rgba(255,255,255,.09);--coral:#ff5e62;--sky:#a1c4fd;--gold:#fbc531;
+--hf:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--bf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Inter,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+svg.icon{flex:none;vertical-align:middle}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--hf);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,4.4vw,52px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:17px;line-height:1.3;letter-spacing:-.005em}
+p{margin:0}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:36em;margin-top:20px}
+.note{font-size:13px;color:var(--ink3);margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+
+/* top */
+.top{position:relative;overflow:hidden;background:
+ radial-gradient(60% 70% at 0% 0%,rgba(255,94,98,.30),transparent 70%),
+ radial-gradient(55% 60% at 100% 35%,rgba(161,196,253,.22),transparent 70%),
+ radial-gradient(60% 60% at 40% 110%,rgba(251,197,49,.16),transparent 70%),var(--bg);padding-block:0}
+nav{display:flex;align-items:center;gap:24px;padding-block:22px;max-width:1240px;margin-inline:auto}
+nav .logo{height:44px;width:auto}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;color:var(--ink2);font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.hero{display:grid;grid-template-columns:minmax(0,4.3fr) minmax(0,7.7fr);gap:clamp(32px,4vw,56px);align-items:center;max-width:1240px;margin-inline:auto;padding-block:clamp(24px,4vw,56px) clamp(56px,7vw,96px)}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);padding:6px 12px 6px 10px;border-radius:999px;margin-bottom:24px}
+.soon i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,94,98,.18)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.main{background:var(--ink);color:#111114}
+.btn.ghost{color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+.btn:hover{filter:brightness(1.08)}
+.facts{list-style:none;margin:40px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:14px}
+.facts li{display:flex;gap:12px;align-items:center;color:var(--ink2);font-size:15px}
+.facts svg{color:var(--sky)}
+
+{{p:window.css}}
+
+/* sections */
+.sec2{background:var(--bg2)}
+.head{max-width:44em}
+.kick{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:15px;margin-bottom:18px}
+.kick svg{color:var(--coral)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px -16px rgba(0,0,0,.5);padding:22px}
+.ph{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.ph svg{color:var(--sky)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#121216;border-radius:10px;padding:4px;margin:16px 0 6px}
+.seg span{text-align:center;font-size:14px;padding:8px 0;border-radius:7px;color:var(--ink2)}
+.seg span.on{background:var(--coral);color:#1a0b0c;font-weight:600}
+.segnote{font-size:13px;color:var(--ink3)}
+.reqs{list-style:none;margin:18px 0 0;padding:0}
+.reqs li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.reqs li svg{color:var(--ink3)}
+.reqs li em{margin-left:auto;font-style:normal;font-size:13px;display:flex;align-items:center;gap:7px;color:var(--ink3);white-space:nowrap}
+.reqs li em::before{content:"";width:7px;height:7px;border-radius:50%;background:#6ee7a8}
+.reqs li.b span{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(255,94,98,.7)}
+.reqs li.b em{color:#ff8e91}
+.reqs li.b em::before{background:var(--coral)}
+.tally{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.tally b{font:600 28px/1 var(--hf);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:clamp(48px,6vw,72px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px;align-content:start}
+.item svg{grid-row:span 2;margin-top:1px;color:var(--sky)}
+.item p{color:var(--ink2);font-size:15px;line-height:1.55}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* speed */
+.tabs{list-style:none;margin:16px 0 0;padding:0}
+.tabs li{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px}
+.tabs li.on{background:rgba(255,255,255,.08)}
+.tabs .fav{width:20px;height:20px;border-radius:5px;font-size:11px}
+.tabs li em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tabs li.zz span,.tabs li.zz .fav{opacity:.45}
+.tabs li.zz em{color:var(--sky)}
+.pts{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}
+
+/* yours */
+.yours{background:linear-gradient(160deg,color-mix(in srgb,#ff5e62 26%,#141417) 0%,color-mix(in srgb,#a1c4fd 18%,#141417) 55%,color-mix(in srgb,#fbc531 20%,#141417) 100%)}
+.yours .lede{color:#d7d7de}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px)}
+.col{background:rgba(15,15,18,.62);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.col h3{margin-bottom:6px}
+.col>p{color:#c9c9d1;font-size:15px}
+.col .vis{margin-top:auto;padding-top:22px}
+.spaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.spc{height:150px;border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(170deg,color-mix(in srgb,var(--a) 34%,#17171b),color-mix(in srgb,var(--b) 26%,#17171b))}
+.spc i{height:10px;border-radius:4px;background:rgba(255,255,255,.14)}
+.spc i.on{background:rgba(255,255,255,.3)}
+.spc b{margin-top:auto;font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.feat{list-style:none;margin:0;padding:0}
+.feat li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.feat li:first-child{border-top:0}
+.feat b{font-size:14px;font-weight:600}
+.feat small{grid-column:1;font-size:13px;color:#b9b9c2}
+.feat u{grid-row:1/3;grid-column:2;text-decoration:none;font-size:13px;border-radius:6px;padding:6px 10px;background:rgba(255,255,255,.1)}
+.feat u.add{background:var(--ink);color:#111114;font-weight:600}
+
+.split{height:150px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#17171b;display:grid;grid-template-columns:18% minmax(0,1fr) 6px minmax(0,1fr) 15%;overflow:hidden}
+.s-sb{display:flex;flex-direction:column;gap:6px;padding:10px 6px;background:linear-gradient(170deg,color-mix(in srgb,#ff5e62 30%,#17171b),color-mix(in srgb,#a1c4fd 22%,#17171b))}
+.s-sb i{height:9px;border-radius:3px;background:rgba(255,255,255,.14)}.s-sb i.on{background:rgba(255,255,255,.3)}
+.s-pg{display:flex;flex-direction:column;gap:7px;padding:10px;background:#1d1d23}
+.s-pg b{font-size:13px;font-weight:600;color:#d9d9e0;margin-bottom:2px;white-space:nowrap}
+.s-pg i{height:7px;border-radius:3px;background:rgba(255,255,255,.12)}.s-pg i.w{width:60%}
+.s-dv{background:#101013;position:relative}.s-dv::after{content:"";position:absolute;left:1px;right:1px;top:42%;height:22px;border-radius:3px;background:rgba(255,255,255,.4)}
+.s-wp{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 2px;background:#15151a;border-left:1px solid rgba(255,255,255,.08);color:#c9c9d1}
+.s-wp b{font-size:13px;font-weight:600}
+/* ai */
+.ai{padding:0;overflow:hidden;max-width:460px;justify-self:center;width:100%}
+.aih{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.aih>svg{width:20px;height:20px;color:var(--ink)}
+.aih b{display:block;font-size:15px}
+.aih small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink3)}
+.ok{width:7px;height:7px;border-radius:50%;background:#6ee7a8;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px 10px}
+.chips span{font-size:13px;padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.08)}
+.chips span:first-child{background:rgba(255,255,255,.16)}
+.ctx{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink3);padding:8px 18px 14px;border-bottom:1px solid var(--line)}
+.ctx b{color:var(--ink2);font-weight:500}
+.msgs{padding:16px 18px;display:grid;gap:12px}
+.me{justify-self:end;max-width:85%;background:#2a2a32;border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px}
+.bot{font-size:15px;color:var(--ink2)}
+.bot ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.ask{display:flex;align-items:center;justify-content:space-between;margin:0 18px 18px;padding:0 6px 0 14px;height:44px;border-radius:10px;background:#121216;border:1px solid var(--line);color:var(--ink3);font-size:15px}
+.ask b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#111114}
+.quote{margin:28px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--coral);font-size:18px;line-height:1.5;color:var(--ink)}
+.ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;color:var(--ink2);font-size:15px}
+.ticks svg{color:var(--sky);margin-top:3px}
+
+/* soon */
+.end{position:relative;overflow:hidden;background:
+ radial-gradient(50% 80% at 10% 100%,rgba(255,94,98,.32),transparent 70%),
+ radial-gradient(50% 80% at 90% 0%,rgba(161,196,253,.26),transparent 70%),
+ radial-gradient(40% 60% at 60% 100%,rgba(251,197,49,.2),transparent 70%),#141417;text-align:center}
+.end .in{max-width:760px}
+.end .lede{margin-inline:auto}
+.end .logo{height:clamp(64px,9vw,104px);width:auto;margin-bottom:28px}
+footer{padding:28px max(5vw,16px);color:var(--ink3);font-size:14px;border-top:1px solid var(--line);background:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(max-width:980px){
+ .hero,.two{grid-template-columns:minmax(0,1fr)}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .three{grid-template-columns:minmax(0,1fr)}
+ .three .col{max-width:560px}
+ .ai{justify-self:start}
+}
+@media(min-width:981px){.top .shot{width:120%}.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;max-width:none}.head2 .lede{margin-top:0}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .grid,.g4{grid-template-columns:minmax(0,1fr)}
+ nav .links{display:none}
+ .ntp .hints{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.btn,nav .links a{transition:background .15s,filter .15s}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <nav aria-label="Sections">
+  <img class="logo" src="antinfo-logo.svg" alt="Antinfo by SAG Labs">
+  <div class="links">
+   <a href="#privacy">Privacy</a><a href="#speed">Speed</a><a href="#yours">Make it yours</a><a href="#ai">On-device AI</a><a href="#more">Features</a>
+  </div>
+ </nav>
+ <div class="hero">
+  <div>
+   <p class="soon"><i></i>Coming soon for Mac</p>
+   <h1>A private, fast browser for your Mac.</h1>
+   <p class="lede">Antinfo keeps your browsing on your computer, stops trackers before they load, and puts your tabs in a calm sidebar. No account, no clutter, and every setting explained in plain English.</p>
+   <div class="cta">
+    <a class="btn main" href="#privacy">See what it does {{i:chevron-down}}</a>
+    <a class="btn ghost" href="#soon">When can I get it?</a>
+   </div>
+   <ul class="facts">
+    <li>{{i:shield-check}}Trackers are blocked inside the web engine, so the request is never made</li>
+    <li>{{i:layout-grid}}Uninstall the features you don't need, right from Settings</li>
+    <li>{{i:zap}}Written in Rust, on the Mac's own WebKit engine</li>
+   </ul>
+  </div>
+  <figure class="shot" role="img" aria-label="The Antinfo window: tabs in a colored sidebar on the left, the address bar on top, and the new tab page with a large clock.">
+{{p:window.html}}   <figcaption>The Antinfo window, drawn from the current build. The tab names are examples.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<section class="band" id="privacy">
+ <div class="in">
+  <div class="two">
+   <div>
+    <p class="kick">{{i:shield}}Privacy</p>
+    <h2>Trackers are stopped before they load.</h2>
+    <p class="lede">Antinfo blocks ads and trackers inside the Mac's own web engine, so a blocked request is never sent at all. Pick how strict it is: Basic uses Antinfo's own list with nothing to download, and Standard adds EasyList and EasyPrivacy, the lists uBlock Origin uses.</p>
+    <p class="lede">Your history, bookmarks and saved sessions are kept on your Mac. Nothing is synced unless you set it up, and search suggestions stay off until you turn them on.</p>
+   </div>
+   <div class="panel">
+    <p class="ph">{{i:globe}}A news article, as Antinfo loads it</p>
+    <div class="seg" aria-label="Blocking Strength"><span>Off</span><span>Basic</span><span class="on">Standard</span><span>Strict</span></div>
+    <p class="segnote">Blocking Strength, in Settings</p>
+    <ul class="reqs">
+     <li>{{i:file-text}}<span>The article's text and pictures</span><em>Loaded</em></li>
+     <li>{{i:type}}<span>The site's own fonts</span><em>Loaded</em></li>
+     <li class="b">{{i:ban}}<span>Ad network script</span><em>Never sent</em></li>
+     <li class="b">{{i:ban}}<span>Analytics beacon</span><em>Never sent</em></li>
+     <li class="b">{{i:ban}}<span>Social media tracker</span><em>Never sent</em></li>
+     <li class="b">{{i:cookie}}<span>"Accept cookies" banner</span><em>Hidden</em></li>
+    </ul>
+    <p class="tally"><span>Example page</span><span><b>4</b> blocked here</span></p>
+   </div>
+  </div>
+  <div class="grid">
+   <div class="item">{{i:cookie}}<h3>Hide Cookie Popups</h3><p>"Accept cookies" banners are hidden, and empty ad spaces are cleaned up.</p></div>
+   <div class="item">{{i:eye-off}}<h3>Fingerprinting Protection</h3><p>Adds a little noise to canvas, audio and WebGL, so sites can't single you out.</p></div>
+   <div class="item">{{i:lock}}<h3>HTTPS-Only Mode</h3><p>Sites load over a secure connection, with a warning before one that can't.</p></div>
+   <div class="item">{{i:link}}<h3>Skip Tracking Redirects</h3><p>Links that pass through Facebook, Google or Reddit tracking pages go straight to the site.</p></div>
+   <div class="item">{{i:key-round}}<h3>Passwords in your keychain</h3><p>Sign-ins are saved in the Mac's own keychain, with strong passwords and two-factor codes.</p></div>
+   <div class="item">{{i:lock-keyhole}}<h3>Lock Private Windows</h3><p>Private windows lock when you've been away, and unlock with Touch ID or your Mac's password.</p></div>
+   <div class="item">{{i:hat-glasses}}<h3>Global Privacy Control</h3><p>Tells every site you visit not to sell or share your data.</p></div>
+   <div class="item">{{i:shield-check}}<h3>Privacy Report</h3><p>See what was blocked on each site, and turn protection off for one site if it breaks.</p></div>
+   <div class="item">{{i:trash-2}}<h3>Forget Sites When Closed</h3><p>Chosen sites lose their cookies and data as soon as you close them.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec2" id="speed">
+ <div class="in two">
+  <div>
+   <p class="kick">{{i:zap}}Speed</p>
+   <h2>Tabs you aren't using go to sleep.</h2>
+   <p class="lede">Antinfo runs on the Mac's own WebKit engine with a small core written in Rust, so there's no second browser engine running beside your apps. Tabs you haven't looked at for a while sleep and free their memory, and wake the moment you click them.</p>
+   <ul class="pts">
+    <li class="item">{{i:sun-dim}}<h3>Battery Saver</h3><p>On battery, tabs you haven't used for five minutes sleep, and videos wait for you to press play.</p></li>
+    <li class="item">{{i:activity}}<h3>Task Manager and Activity</h3><p>See what each tab uses. Every number is measured by your computer, not guessed.</p></li>
+    <li class="item">{{i:sliders-horizontal}}<h3>Honest limits</h3><p>Optional caps on memory, processor and network use, each one clear about what it can't do. All off until you choose.</p></li>
+   </ul>
+  </div>
+  <div class="panel">
+   <p class="ph">{{i:panel-left}}Your tabs, an hour later</p>
+   <ul class="tabs">
+    <li class="on"><b class="fav" style="--c:#2f6fe4">M</b><span>Inbox</span><em>Open</em></li>
+    <li><b class="fav" style="--c:#e8563b">R</b><span>Sourdough for beginners</span><em>Awake</em></li>
+    <li class="zz"><b class="fav" style="--c:#0f9d76">T</b><span>Night trains to Lisbon</span><em>{{i:moon}}Asleep</em></li>
+    <li class="zz"><b class="fav" style="--c:#c2410c">A</b><span>Alfama walking map</span><em>{{i:moon}}Asleep</em></li>
+    <li class="zz"><b class="fav" style="--c:#7c5cff">H</b><span>Places to stay</span><em>{{i:moon}}Asleep</em></li>
+    <li class="zz"><b class="fav" style="--c:#b45309">W</b><span>Weekly planner</span><em>{{i:moon}}Asleep</em></li>
+   </ul>
+   <p class="note">Sleeping tabs keep their place in the sidebar and load again when you open them. Sites you choose can stay awake.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band yours" id="yours">
+ <div class="in">
+  <div class="head head2">
+   <div><p class="kick">{{i:palette}}Make it yours</p>
+   <h2>Keep what you use. Uninstall the rest.</h2></div>
+   <p class="lede">Almost everything in Antinfo is a feature you can uninstall from Settings. An uninstalled feature leaves the whole browser: no buttons, no menu items, nothing running in the background. Install it again and it comes back as it was.</p>
+  </div>
+  <div class="three">
+   <div class="col">
+    <h3>Workspaces with their own colors</h3>
+    <p>Keep work, school and weekend tabs apart, each with its own sign-ins and a color you pick on a color wheel.</p>
+    <div class="vis spaces" aria-hidden="true">
+     <div class="spc" style="--a:#a1c4fd;--b:#6a5cff"><i class="on"></i><i></i><i></i><b>{{i:briefcase}}Work</b></div>
+     <div class="spc" style="--a:#ff5e62;--b:#a1c4fd"><i></i><i class="on"></i><i></i><b>{{i:book-open}}School</b></div>
+     <div class="spc" style="--a:#fbc531;--b:#ff5e62"><i></i><i></i><i class="on"></i><b>{{i:music}}Weekend</b></div>
+    </div>
+   </div>
+   <div class="col">
+    <h3>Two pages at once</h3>
+    <p>Split View puts two tabs side by side with a divider you can drag, and side panels keep chat or music open next to them.</p>
+    <div class="vis" aria-hidden="true"><div class="split">
+     <div class="s-sb"><i class="on"></i><i></i><i></i></div>
+     <div class="s-pg"><b>Tab one</b><i></i><i></i><i class="w"></i></div>
+     <div class="s-dv"></div>
+     <div class="s-pg"><b>Tab two</b><i></i><i class="w"></i><i></i></div>
+     <div class="s-wp"><b>Panel</b>{{i:message-circle}}{{i:music}}</div>
+    </div></div>
+   </div>
+   <div class="col">
+    <h3>A Features page in Settings</h3>
+    <p>Every feature says what it does in plain words, and what goes away if you remove it.</p>
+    <div class="vis">
+     <ul class="feat">
+      <li><b>AI Assistant</b><small>Ask any page a question with ⌘J</small><u>Uninstall</u></li>
+      <li><b>Web Panels</b><small>Side panels for chat or music</small><u>Uninstall</u></li>
+      <li><b>Automatic Updates</b><small>Antinfo keeps itself up to date</small><u>Uninstall</u></li>
+      <li><b>Translate Page</b><small>Not installed. Translates on your Mac</small><u class="add">Install</u></li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ai">
+ <div class="in two">
+  <div class="panel ai" aria-label="Example of the AI panel">
+   <div class="aih">{{i:sparkles}}<div><b>Antinfo Local AI</b><small><span class="ok"></span>llama3.2, running on this Mac</small></div></div>
+   <div class="chips"><span>Summarize Page</span><span>Key Takeaways</span><span>Explain Simply</span></div>
+   <p class="ctx"><span class="ok"></span>Page Context: <b>Sourdough for beginners</b></p>
+   <div class="msgs">
+    <p class="me">What do I do the night before?</p>
+    <div class="bot">The page says to get two things ready:<ol><li>Feed your starter so it's bubbly by morning.</li><li>Weigh out the flour and salt so you can mix straight away.</li></ol></div>
+   </div>
+   <div class="ask"><span>Ask about this page…</span><b>{{i:send}}</b></div>
+  </div>
+  <div>
+   <p class="kick">{{i:sparkles}}On-device AI</p>
+   <h2>Ask any page a question, on your own computer.</h2>
+   <p class="quote">100% private, on-device AI. Summarize long web pages, extract key facts, or query page contents without sending personal data to cloud servers.</p>
+   <ul class="ticks">
+    <li>{{i:check}}<span>Open it with ⌘J beside any page. Each tab keeps its own conversation.</span></li>
+    <li>{{i:check}}<span>Select text on the page to ask about just that part.</span></li>
+    <li>{{i:check}}<span>Works with a model on your Mac, through Ollama or LM Studio.</span></li>
+   </ul>
+   <p class="note">The conversation on the left is an example.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band sec2" id="more">
+ <div class="in">
+  <div class="head head2">
+   <div><p class="kick">{{i:layout-grid}}Big features</p>
+   <h2>Everything you'd want from a modern browser.</h2></div>
+   <p class="lede">Split screens, side panels, tab groups and updates that look after themselves, all built in. Nearly all of them can be uninstalled too, if you'd rather not have them.</p>
+  </div>
+  <div class="grid g4">
+   <div class="item">{{i:columns-2}}<h3>Split View</h3><p>Two, three or four tabs side by side, with dividers you can drag.</p></div>
+   <div class="item">{{i:panel-right}}<h3>Web Panels</h3><p>Pin a chat app or a music player to the sidebar. It opens in a column next to your tabs and stays put while you switch.</p></div>
+   <div class="item">{{i:folder}}<h3>Tab Groups</h3><p>Named, colored groups of tabs in each workspace, which fold away when you're done.</p></div>
+   <div class="item">{{i:refresh-cw}}<h3>Automatic Updates</h3><p>Antinfo checks for a new version every few hours, checks its signature, and has it ready the next time you open it.</p></div>
+   <div class="item">{{i:book-open-text}}<h3>Reader</h3><p>Just the article, in the font, size and color you like. It can open by itself on sites you choose.</p></div>
+   <div class="item">{{i:users}}<h3>Profiles</h3><p>A separate Antinfo for each person on a shared Mac, with their own tabs, history, passwords and settings.</p></div>
+   <div class="item">{{i:puzzle}}<h3>Extensions</h3><p>Add features from an extension file. Antinfo tells you in plain words which sites one can read and change first.</p></div>
+   <div class="item">{{i:languages}}<h3>Translate Page</h3><p>Read a page in your language, translated on your Mac. Nothing from the page is sent anywhere.</p></div>
+   <div class="item">{{i:search}}<h3>Command Palette</h3><p>⌘K finds any tab, bookmark, page from your history or browser command, from one box.</p></div>
+   <div class="item">{{i:download}}<h3>Import from Another Browser</h3><p>Bring your bookmarks and history over from Chrome, Arc, Firefox, Safari and more, whenever you like.</p></div>
+   <div class="item">{{i:archive}}<h3>Session Vault</h3><p>Save a workspace's tabs under a name and open them all again later. Idle tabs can move there by themselves.</p></div>
+   <div class="item">{{i:folder-open}}<h3>Sync Through a Folder</h3><p>Share bookmarks between your computers and send a tab to another one, through a cloud folder you already use.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band end" id="soon">
+ <div class="in">
+  <img class="logo" src="antinfo-logo.svg" alt="Antinfo by SAG Labs">
+  <h2>Coming soon for Mac.</h2>
+  <p class="lede">Antinfo is being tested now and will be ready to download soon. When it launches, its code will be published under the GNU GPL, so anyone can read it, build it and check exactly what it does.</p>
+ </div>
+</section>
+
+<footer><div class="in"><span>Antinfo is made by <a href="https://saglabs.dev/">SAG Labs</a>.</span><span>© 2026 SAG Labs</span></div></footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antinfo: a private, fast browser for your Mac</title>
+<meta name="description" content="Antinfo is a private, fast browser for the Mac from SAG Labs. It blocks trackers inside the web engine, puts your tabs in a calm sidebar, and lets you uninstall the features you don't need. Coming soon.">
+<link rel="canonical" href="https://antinfo.saglabs.dev/">
+<meta name="theme-color" content="#0f0f12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Antinfo">
+<meta property="og:title" content="Antinfo: a private, fast browser for your Mac">
+<meta property="og:description" content="Trackers stopped before they load, tabs that sleep, and on-device AI. Coming soon for Mac.">
+<meta property="og:url" content="https://antinfo.saglabs.dev/">
+<meta property="og:image" content="https://antinfo.saglabs.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0f0f12;--bg2:#15151a;--card:#1b1b21;--ink:#f3f3f5;--ink2:#bdbdc6;--ink3:#9d9da6;--line:rgba(255,255,255,.09);--coral:#ff5e62;--sky:#a1c4fd;--gold:#fbc531;
+--hf:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--bf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Inter,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+svg.icon{flex:none;vertical-align:middle}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--hf);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,4.4vw,52px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:17px;line-height:1.3;letter-spacing:-.005em}
+p{margin:0}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:36em;margin-top:20px}
+.note{font-size:13px;color:var(--ink3);margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+
+/* top */
+.top{position:relative;overflow:hidden;background:
+ radial-gradient(60% 70% at 0% 0%,rgba(255,94,98,.30),transparent 70%),
+ radial-gradient(55% 60% at 100% 35%,rgba(161,196,253,.22),transparent 70%),
+ radial-gradient(60% 60% at 40% 110%,rgba(251,197,49,.16),transparent 70%),var(--bg);padding-block:0}
+nav{display:flex;align-items:center;gap:24px;padding-block:22px;max-width:1240px;margin-inline:auto}
+nav .logo{height:44px;width:auto}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;color:var(--ink2);font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.hero{display:grid;grid-template-columns:minmax(0,4.3fr) minmax(0,7.7fr);gap:clamp(32px,4vw,56px);align-items:center;max-width:1240px;margin-inline:auto;padding-block:clamp(24px,4vw,56px) clamp(56px,7vw,96px)}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);padding:6px 12px 6px 10px;border-radius:999px;margin-bottom:24px}
+.soon i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,94,98,.18)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.main{background:var(--ink);color:#111114}
+.btn.ghost{color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+.btn:hover{filter:brightness(1.08)}
+.facts{list-style:none;margin:40px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:14px}
+.facts li{display:flex;gap:12px;align-items:center;color:var(--ink2);font-size:15px}
+.facts svg{color:var(--sky)}
+
+/* drawn window */
+.shot{margin:0;container-type:inline-size;position:relative}
+.win{font-size:1.52cqw;width:100%;aspect-ratio:16/10.4;display:grid;grid-template-columns:15.5em minmax(0,1fr);border-radius:1em;overflow:hidden;background:#131316;
+ box-shadow:0 0 0 1px rgba(255,255,255,.12),0 2.5em 5em -1em rgba(0,0,0,.65),0 1em 2em rgba(0,0,0,.35);color:#ececf0;font-family:var(--bf);line-height:1.3}
+.win svg.icon{width:1.15em;height:1.15em}
+.sb{display:flex;flex-direction:column;padding:.9em .7em .7em;background:linear-gradient(165deg,color-mix(in srgb,#ff5e62 30%,#17171b) 0%,color-mix(in srgb,#a1c4fd 20%,#17171b) 52%,color-mix(in srgb,#fbc531 22%,#17171b) 100%);border-right:1px solid rgba(255,255,255,.07)}
+.lights{display:flex;gap:.5em;padding:.15em .35em}
+.lights i{width:.85em;height:.85em;border-radius:50%;background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.sblogo{height:2.7em;width:auto;align-self:flex-start;margin:1.1em .3em .9em}
+.sb hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:0 .3em .5em;width:auto}
+.row{display:flex;align-items:center;gap:.7em;height:2.45em;padding:0 .6em;border-radius:.6em;font-size:.95em;color:rgba(255,255,255,.86);white-space:nowrap}
+.row span{overflow:hidden;text-overflow:ellipsis}
+.row.new{color:rgba(255,255,255,.62)}
+.row.on{background:rgba(255,255,255,.15);color:#fff}
+.row .x{margin-left:auto;opacity:.6;display:flex}
+.row .x svg{width:.9em;height:.9em}
+.fav{flex:none;width:1.2em;height:1.2em;border-radius:.3em;display:grid;place-items:center;font:700 .72em/1 var(--bf);color:#fff;background:var(--c,#555)}
+.grp{display:flex;align-items:center;gap:.6em;font-size:.82em;color:rgba(255,255,255,.62);padding:.9em .75em .35em;font-weight:600}
+.grp .d{width:.6em;height:.6em;border-radius:50%;background:var(--gold)}
+.grp svg{margin-left:auto}
+.dock{margin-top:auto;display:grid;grid-template-columns:2em 1fr 2em;align-items:center;padding:.7em .3em 0;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.dock .sp{display:flex;justify-content:center;gap:.35em}
+.dock .sp b{display:grid;place-items:center;width:2em;height:2em;border-radius:.5em}
+.dock .sp b.on{background:rgba(255,255,255,.16);color:#fff}
+.dock>svg:last-child{justify-self:end}
+.mn{display:grid;grid-template-rows:3.7em minmax(0,1fr);background:#131316}
+.tb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1em;padding:0 1em;border-bottom:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.72)}
+.tb .nv,.tb .tools{display:flex;gap:1em}
+.url{justify-self:center;width:min(100%,30em);height:2.3em;display:flex;align-items:center;gap:.6em;padding:0 .8em;border-radius:.6em;background:#202026;border:1px solid rgba(255,255,255,.08);font-size:.92em;color:rgba(255,255,255,.5)}
+.url svg{color:var(--sky)}
+.ntp{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(45% 55% at 50% 48%,rgba(255,255,255,.05),transparent 70%);position:relative}
+.ntp .hi{font-size:1.25em;color:rgba(255,255,255,.72)}
+.ntp .clock{font-size:6.4em;font-weight:200;letter-spacing:-.02em;line-height:1.05;margin:.08em 0 .12em;font-variant-numeric:tabular-nums}
+.ntp .date{font-size:1.2em;color:rgba(255,255,255,.72)}
+.ntp .hints{margin-top:2.4em;font-size:.88em;color:rgba(255,255,255,.55);display:flex;gap:.6em;flex-wrap:wrap;justify-content:center}
+.ntp kbd{font:inherit;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08);border-radius:.3em;padding:.15em .45em;margin-right:.25em}
+.ntp .cz{position:absolute;right:1.3em;bottom:1.1em;font-size:.88em;color:rgba(255,255,255,.5);display:flex;gap:.4em;align-items:center}
+.shot figcaption{font-size:13px;color:var(--ink3);margin-top:14px}
+
+
+/* sections */
+.sec2{background:var(--bg2)}
+.head{max-width:44em}
+.kick{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:15px;margin-bottom:18px}
+.kick svg{color:var(--coral)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px -16px rgba(0,0,0,.5);padding:22px}
+.ph{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.ph svg{color:var(--sky)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#121216;border-radius:10px;padding:4px;margin:16px 0 6px}
+.seg span{text-align:center;font-size:14px;padding:8px 0;border-radius:7px;color:var(--ink2)}
+.seg span.on{background:var(--coral);color:#1a0b0c;font-weight:600}
+.segnote{font-size:13px;color:var(--ink3)}
+.reqs{list-style:none;margin:18px 0 0;padding:0}
+.reqs li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.reqs li svg{color:var(--ink3)}
+.reqs li em{margin-left:auto;font-style:normal;font-size:13px;display:flex;align-items:center;gap:7px;color:var(--ink3);white-space:nowrap}
+.reqs li em::before{content:"";width:7px;height:7px;border-radius:50%;background:#6ee7a8}
+.reqs li.b span{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(255,94,98,.7)}
+.reqs li.b em{color:#ff8e91}
+.reqs li.b em::before{background:var(--coral)}
+.tally{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.tally b{font:600 28px/1 var(--hf);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:clamp(48px,6vw,72px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px;align-content:start}
+.item svg{grid-row:span 2;margin-top:1px;color:var(--sky)}
+.item p{color:var(--ink2);font-size:15px;line-height:1.55}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* speed */
+.tabs{list-style:none;margin:16px 0 0;padding:0}
+.tabs li{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;font-size:15px}
+.tabs li.on{background:rgba(255,255,255,.08)}
+.tabs .fav{width:20px;height:20px;border-radius:5px;font-size:11px}
+.tabs li em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tabs li.zz span,.tabs li.zz .fav{opacity:.45}
+.tabs li.zz em{color:var(--sky)}
+.pts{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:22px}
+
+/* yours */
+.yours{background:linear-gradient(160deg,color-mix(in srgb,#ff5e62 26%,#141417) 0%,color-mix(in srgb,#a1c4fd 18%,#141417) 55%,color-mix(in srgb,#fbc531 20%,#141417) 100%)}
+.yours .lede{color:#d7d7de}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px)}
+.col{background:rgba(15,15,18,.62);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.col h3{margin-bottom:6px}
+.col>p{color:#c9c9d1;font-size:15px}
+.col .vis{margin-top:auto;padding-top:22px}
+.spaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.spc{height:150px;border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(170deg,color-mix(in srgb,var(--a) 34%,#17171b),color-mix(in srgb,var(--b) 26%,#17171b))}
+.spc i{height:10px;border-radius:4px;background:rgba(255,255,255,.14)}
+.spc i.on{background:rgba(255,255,255,.3)}
+.spc b{margin-top:auto;font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.feat{list-style:none;margin:0;padding:0}
+.feat li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.feat li:first-child{border-top:0}
+.feat b{font-size:14px;font-weight:600}
+.feat small{grid-column:1;font-size:13px;color:#b9b9c2}
+.feat u{grid-row:1/3;grid-column:2;text-decoration:none;font-size:13px;border-radius:6px;padding:6px 10px;background:rgba(255,255,255,.1)}
+.feat u.add{background:var(--ink);color:#111114;font-weight:600}
+
+.split{height:150px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#17171b;display:grid;grid-template-columns:18% minmax(0,1fr) 6px minmax(0,1fr) 15%;overflow:hidden}
+.s-sb{display:flex;flex-direction:column;gap:6px;padding:10px 6px;background:linear-gradient(170deg,color-mix(in srgb,#ff5e62 30%,#17171b),color-mix(in srgb,#a1c4fd 22%,#17171b))}
+.s-sb i{height:9px;border-radius:3px;background:rgba(255,255,255,.14)}.s-sb i.on{background:rgba(255,255,255,.3)}
+.s-pg{display:flex;flex-direction:column;gap:7px;padding:10px;background:#1d1d23}
+.s-pg b{font-size:13px;font-weight:600;color:#d9d9e0;margin-bottom:2px;white-space:nowrap}
+.s-pg i{height:7px;border-radius:3px;background:rgba(255,255,255,.12)}.s-pg i.w{width:60%}
+.s-dv{background:#101013;position:relative}.s-dv::after{content:"";position:absolute;left:1px;right:1px;top:42%;height:22px;border-radius:3px;background:rgba(255,255,255,.4)}
+.s-wp{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 2px;background:#15151a;border-left:1px solid rgba(255,255,255,.08);color:#c9c9d1}
+.s-wp b{font-size:13px;font-weight:600}
+/* ai */
+.ai{padding:0;overflow:hidden;max-width:460px;justify-self:center;width:100%}
+.aih{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.aih>svg{width:20px;height:20px;color:var(--ink)}
+.aih b{display:block;font-size:15px}
+.aih small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink3)}
+.ok{width:7px;height:7px;border-radius:50%;background:#6ee7a8;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px 10px}
+.chips span{font-size:13px;padding:6px 10px;border-radius:7px;background:rgba(255,255,255,.08)}
+.chips span:first-child{background:rgba(255,255,255,.16)}
+.ctx{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink3);padding:8px 18px 14px;border-bottom:1px solid var(--line)}
+.ctx b{color:var(--ink2);font-weight:500}
+.msgs{padding:16px 18px;display:grid;gap:12px}
+.me{justify-self:end;max-width:85%;background:#2a2a32;border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px}
+.bot{font-size:15px;color:var(--ink2)}
+.bot ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.ask{display:flex;align-items:center;justify-content:space-between;margin:0 18px 18px;padding:0 6px 0 14px;height:44px;border-radius:10px;background:#121216;border:1px solid var(--line);color:var(--ink3);font-size:15px}
+.ask b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#111114}
+.quote{margin:28px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--coral);font-size:18px;line-height:1.5;color:var(--ink)}
+.ticks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;color:var(--ink2);font-size:15px}
+.ticks svg{color:var(--sky);margin-top:3px}
+
+/* soon */
+.end{position:relative;overflow:hidden;background:
+ radial-gradient(50% 80% at 10% 100%,rgba(255,94,98,.32),transparent 70%),
+ radial-gradient(50% 80% at 90% 0%,rgba(161,196,253,.26),transparent 70%),
+ radial-gradient(40% 60% at 60% 100%,rgba(251,197,49,.2),transparent 70%),#141417;text-align:center}
+.end .in{max-width:760px}
+.end .lede{margin-inline:auto}
+.end .logo{height:clamp(64px,9vw,104px);width:auto;margin-bottom:28px}
+footer{padding:28px max(5vw,16px);color:var(--ink3);font-size:14px;border-top:1px solid var(--line);background:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(max-width:980px){
+ .hero,.two{grid-template-columns:minmax(0,1fr)}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .three{grid-template-columns:minmax(0,1fr)}
+ .three .col{max-width:560px}
+ .ai{justify-self:start}
+}
+@media(min-width:981px){.top .shot{width:120%}.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;max-width:none}.head2 .lede{margin-top:0}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .grid,.g4{grid-template-columns:minmax(0,1fr)}
+ nav .links{display:none}
+ .ntp .hints{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.btn,nav .links a{transition:background .15s,filter .15s}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <nav aria-label="Sections">
+  <img class="logo" src="antinfo-logo.svg" alt="Antinfo by SAG Labs">
+  <div class="links">
+   <a href="#privacy">Privacy</a><a href="#speed">Speed</a><a href="#yours">Make it yours</a><a href="#ai">On-device AI</a><a href="#more">Features</a>
+  </div>
+ </nav>
+ <div class="hero">
+  <div>
+   <p class="soon"><i></i>Coming soon for Mac</p>
+   <h1>A private, fast browser for your Mac.</h1>
+   <p class="lede">Antinfo keeps your browsing on your computer, stops trackers before they load, and puts your tabs in a calm sidebar. No account, no clutter, and every setting explained in plain English.</p>
+   <div class="cta">
+    <a class="btn main" href="#privacy">See what it does <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></a>
+    <a class="btn ghost" href="#soon">When can I get it?</a>
+   </div>
+   <ul class="facts">
+    <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Trackers are blocked inside the web engine, so the request is never made</li>
+    <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Uninstall the features you don't need, right from Settings</li>
+    <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg>Written in Rust, on the Mac's own WebKit engine</li>
+   </ul>
+  </div>
+  <figure class="shot" role="img" aria-label="The Antinfo window: tabs in a colored sidebar on the left, the address bar on top, and the new tab page with a large clock.">
+   <div class="win" aria-hidden="true">
+    <aside class="sb">
+     <div class="lights"><i></i><i></i><i></i></div>
+     <img class="sblogo" src="antinfo-logo.svg" alt="">
+     <hr>
+     <div class="row new"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span>New Tab</span></div>
+     <div class="row on"><b class="fav" style="--c:#3a3a44"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></b><span>New Tab</span><span class="x"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div>
+     <div class="row"><b class="fav" style="--c:#e8563b">R</b><span>Sourdough for beginners</span></div>
+     <div class="row"><b class="fav" style="--c:#2f6fe4">M</b><span>Inbox</span></div>
+     <div class="grp"><span class="d"></span>Lisbon trip<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></div>
+     <div class="row"><b class="fav" style="--c:#0f9d76">T</b><span>Night trains to Lisbon</span></div>
+     <div class="row"><b class="fav" style="--c:#c2410c">A</b><span>Alfama walking map</span></div>
+     <div class="row"><b class="fav" style="--c:#7c5cff">H</b><span>Places to stay</span></div>
+     <div class="dock"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span class="sp"><b><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></b><b class="on"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></b><b><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></b></span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></div>
+    </aside>
+    <div class="mn">
+     <div class="tb">
+      <span class="nv"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></span>
+      <div class="url"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>Search or enter address</span></div>
+      <span class="tools"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span>
+     </div>
+     <div class="ntp">
+      <p class="hi" data-clock="greeting">Good evening</p>
+      <p class="clock" data-clock="time">7:42 PM</p>
+      <p class="date" data-clock="date">Wednesday, December 16</p>
+      <p class="hints"><span><kbd>⌘L</kbd>search or go to a site</span><span>·</span><span><kbd>⌘K</kbd>commands</span><span>·</span><span><kbd>⌘T</kbd>new tab</span></p>
+      <span class="cz"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Customize</span>
+     </div>
+    </div>
+   </div>
+   <figcaption>The Antinfo window, drawn from the current build. The tab names are examples.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<section class="band" id="privacy">
+ <div class="in">
+  <div class="two">
+   <div>
+    <p class="kick"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Privacy</p>
+    <h2>Trackers are stopped before they load.</h2>
+    <p class="lede">Antinfo blocks ads and trackers inside the Mac's own web engine, so a blocked request is never sent at all. Pick how strict it is: Basic uses Antinfo's own list with nothing to download, and Standard adds EasyList and EasyPrivacy, the lists uBlock Origin uses.</p>
+    <p class="lede">Your history, bookmarks and saved sessions are kept on your Mac. Nothing is synced unless you set it up, and search suggestions stay off until you turn them on.</p>
+   </div>
+   <div class="panel">
+    <p class="ph"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>A news article, as Antinfo loads it</p>
+    <div class="seg" aria-label="Blocking Strength"><span>Off</span><span>Basic</span><span class="on">Standard</span><span>Strict</span></div>
+    <p class="segnote">Blocking Strength, in Settings</p>
+    <ul class="reqs">
+     <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>The article's text and pictures</span><em>Loaded</em></li>
+     <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></svg><span>The site's own fonts</span><em>Loaded</em></li>
+     <li class="b"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></svg><span>Ad network script</span><em>Never sent</em></li>
+     <li class="b"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></svg><span>Analytics beacon</span><em>Never sent</em></li>
+     <li class="b"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></svg><span>Social media tracker</span><em>Never sent</em></li>
+     <li class="b"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 17h.01"/><path d="M11.496 2c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368.713.713 0 0 1 .758.757 4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918 10 10 0 0 1 11.496 2"/><path d="M12 12h.01"/><path d="M16 16h.01"/><path d="M16 3h.01"/><path d="M21 4h.01"/><path d="M21 8h.01"/><path d="M7 14h.01"/><path d="M9 8h.01"/></svg><span>"Accept cookies" banner</span><em>Hidden</em></li>
+    </ul>
+    <p class="tally"><span>Example page</span><span><b>4</b> blocked here</span></p>
+   </div>
+  </div>
+  <div class="grid">
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 17h.01"/><path d="M11.496 2c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368.713.713 0 0 1 .758.757 4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918 10 10 0 0 1 11.496 2"/><path d="M12 12h.01"/><path d="M16 16h.01"/><path d="M16 3h.01"/><path d="M21 4h.01"/><path d="M21 8h.01"/><path d="M7 14h.01"/><path d="M9 8h.01"/></svg><h3>Hide Cookie Popups</h3><p>"Accept cookies" banners are hidden, and empty ad spaces are cleaned up.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg><h3>Fingerprinting Protection</h3><p>Adds a little noise to canvas, audio and WebGL, so sites can't single you out.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>HTTPS-Only Mode</h3><p>Sites load over a secure connection, with a warning before one that can't.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/></svg><h3>Skip Tracking Redirects</h3><p>Links that pass through Facebook, Google or Reddit tracking pages go straight to the site.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><h3>Passwords in your keychain</h3><p>Sign-ins are saved in the Mac's own keychain, with strong passwords and two-factor codes.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg><h3>Lock Private Windows</h3><p>Private windows lock when you've been away, and unlock with Touch ID or your Mac's password.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18a2 2 0 0 0-4 0"/><path d="m19 11-2.11-6.657a2 2 0 0 0-2.752-1.148l-1.276.61A2 2 0 0 1 12 4H8.5a2 2 0 0 0-1.925 1.456L5 11"/><path d="M2 11h20"/><circle cx="17" cy="18" r="3"/><circle cx="7" cy="18" r="3"/></svg><h3>Global Privacy Control</h3><p>Tells every site you visit not to sell or share your data.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><h3>Privacy Report</h3><p>See what was blocked on each site, and turn protection off for one site if it breaks.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><h3>Forget Sites When Closed</h3><p>Chosen sites lose their cookies and data as soon as you close them.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band sec2" id="speed">
+ <div class="in two">
+  <div>
+   <p class="kick"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg>Speed</p>
+   <h2>Tabs you aren't using go to sleep.</h2>
+   <p class="lede">Antinfo runs on the Mac's own WebKit engine with a small core written in Rust, so there's no second browser engine running beside your apps. Tabs you haven't looked at for a while sleep and free their memory, and wake the moment you click them.</p>
+   <ul class="pts">
+    <li class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 4h.01"/><path d="M20 12h.01"/><path d="M12 20h.01"/><path d="M4 12h.01"/><path d="M17.657 6.343h.01"/><path d="M17.657 17.657h.01"/><path d="M6.343 17.657h.01"/><path d="M6.343 6.343h.01"/></svg><h3>Battery Saver</h3><p>On battery, tabs you haven't used for five minutes sleep, and videos wait for you to press play.</p></li>
+    <li class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg><h3>Task Manager and Activity</h3><p>See what each tab uses. Every number is measured by your computer, not guessed.</p></li>
+    <li class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><h3>Honest limits</h3><p>Optional caps on memory, processor and network use, each one clear about what it can't do. All off until you choose.</p></li>
+   </ul>
+  </div>
+  <div class="panel">
+   <p class="ph"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>Your tabs, an hour later</p>
+   <ul class="tabs">
+    <li class="on"><b class="fav" style="--c:#2f6fe4">M</b><span>Inbox</span><em>Open</em></li>
+    <li><b class="fav" style="--c:#e8563b">R</b><span>Sourdough for beginners</span><em>Awake</em></li>
+    <li class="zz"><b class="fav" style="--c:#0f9d76">T</b><span>Night trains to Lisbon</span><em><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Asleep</em></li>
+    <li class="zz"><b class="fav" style="--c:#c2410c">A</b><span>Alfama walking map</span><em><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Asleep</em></li>
+    <li class="zz"><b class="fav" style="--c:#7c5cff">H</b><span>Places to stay</span><em><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Asleep</em></li>
+    <li class="zz"><b class="fav" style="--c:#b45309">W</b><span>Weekly planner</span><em><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Asleep</em></li>
+   </ul>
+   <p class="note">Sleeping tabs keep their place in the sidebar and load again when you open them. Sites you choose can stay awake.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band yours" id="yours">
+ <div class="in">
+  <div class="head head2">
+   <div><p class="kick"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>Make it yours</p>
+   <h2>Keep what you use. Uninstall the rest.</h2></div>
+   <p class="lede">Almost everything in Antinfo is a feature you can uninstall from Settings. An uninstalled feature leaves the whole browser: no buttons, no menu items, nothing running in the background. Install it again and it comes back as it was.</p>
+  </div>
+  <div class="three">
+   <div class="col">
+    <h3>Workspaces with their own colors</h3>
+    <p>Keep work, school and weekend tabs apart, each with its own sign-ins and a color you pick on a color wheel.</p>
+    <div class="vis spaces" aria-hidden="true">
+     <div class="spc" style="--a:#a1c4fd;--b:#6a5cff"><i class="on"></i><i></i><i></i><b><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>Work</b></div>
+     <div class="spc" style="--a:#ff5e62;--b:#a1c4fd"><i></i><i class="on"></i><i></i><b><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>School</b></div>
+     <div class="spc" style="--a:#fbc531;--b:#ff5e62"><i></i><i></i><i class="on"></i><b><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg>Weekend</b></div>
+    </div>
+   </div>
+   <div class="col">
+    <h3>Two pages at once</h3>
+    <p>Split View puts two tabs side by side with a divider you can drag, and side panels keep chat or music open next to them.</p>
+    <div class="vis" aria-hidden="true"><div class="split">
+     <div class="s-sb"><i class="on"></i><i></i><i></i></div>
+     <div class="s-pg"><b>Tab one</b><i></i><i></i><i class="w"></i></div>
+     <div class="s-dv"></div>
+     <div class="s-pg"><b>Tab two</b><i></i><i class="w"></i><i></i></div>
+     <div class="s-wp"><b>Panel</b><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></svg></div>
+    </div></div>
+   </div>
+   <div class="col">
+    <h3>A Features page in Settings</h3>
+    <p>Every feature says what it does in plain words, and what goes away if you remove it.</p>
+    <div class="vis">
+     <ul class="feat">
+      <li><b>AI Assistant</b><small>Ask any page a question with ⌘J</small><u>Uninstall</u></li>
+      <li><b>Web Panels</b><small>Side panels for chat or music</small><u>Uninstall</u></li>
+      <li><b>Automatic Updates</b><small>Antinfo keeps itself up to date</small><u>Uninstall</u></li>
+      <li><b>Translate Page</b><small>Not installed. Translates on your Mac</small><u class="add">Install</u></li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ai">
+ <div class="in two">
+  <div class="panel ai" aria-label="Example of the AI panel">
+   <div class="aih"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><div><b>Antinfo Local AI</b><small><span class="ok"></span>llama3.2, running on this Mac</small></div></div>
+   <div class="chips"><span>Summarize Page</span><span>Key Takeaways</span><span>Explain Simply</span></div>
+   <p class="ctx"><span class="ok"></span>Page Context: <b>Sourdough for beginners</b></p>
+   <div class="msgs">
+    <p class="me">What do I do the night before?</p>
+    <div class="bot">The page says to get two things ready:<ol><li>Feed your starter so it's bubbly by morning.</li><li>Weigh out the flour and salt so you can mix straight away.</li></ol></div>
+   </div>
+   <div class="ask"><span>Ask about this page…</span><b><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></b></div>
+  </div>
+  <div>
+   <p class="kick"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>On-device AI</p>
+   <h2>Ask any page a question, on your own computer.</h2>
+   <p class="quote">100% private, on-device AI. Summarize long web pages, extract key facts, or query page contents without sending personal data to cloud servers.</p>
+   <ul class="ticks">
+    <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Open it with ⌘J beside any page. Each tab keeps its own conversation.</span></li>
+    <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Select text on the page to ask about just that part.</span></li>
+    <li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Works with a model on your Mac, through Ollama or LM Studio.</span></li>
+   </ul>
+   <p class="note">The conversation on the left is an example.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band sec2" id="more">
+ <div class="in">
+  <div class="head head2">
+   <div><p class="kick"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Big features</p>
+   <h2>Everything you'd want from a modern browser.</h2></div>
+   <p class="lede">Split screens, side panels, tab groups and updates that look after themselves, all built in. Nearly all of them can be uninstalled too, if you'd rather not have them.</p>
+  </div>
+  <div class="grid g4">
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></svg><h3>Split View</h3><p>Two, three or four tabs side by side, with dividers you can drag.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg><h3>Web Panels</h3><p>Pin a chat app or a music player to the sidebar. It opens in a column next to your tabs and stays put while you switch.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><h3>Tab Groups</h3><p>Named, colored groups of tabs in each workspace, which fold away when you're done.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><h3>Automatic Updates</h3><p>Antinfo checks for a new version every few hours, checks its signature, and has it ready the next time you open it.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/></svg><h3>Reader</h3><p>Just the article, in the font, size and color you like. It can open by itself on sites you choose.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg><h3>Profiles</h3><p>A separate Antinfo for each person on a shared Mac, with their own tabs, history, passwords and settings.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><h3>Extensions</h3><p>Add features from an extension file. Antinfo tells you in plain words which sites one can read and change first.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><h3>Translate Page</h3><p>Read a page in your language, translated on your Mac. Nothing from the page is sent anywhere.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><h3>Command Palette</h3><p>⌘K finds any tab, bookmark, page from your history or browser command, from one box.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><h3>Import from Another Browser</h3><p>Bring your bookmarks and history over from Chrome, Arc, Firefox, Safari and more, whenever you like.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><h3>Session Vault</h3><p>Save a workspace's tabs under a name and open them all again later. Idle tabs can move there by themselves.</p></div>
+   <div class="item"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg><h3>Sync Through a Folder</h3><p>Share bookmarks between your computers and send a tab to another one, through a cloud folder you already use.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band end" id="soon">
+ <div class="in">
+  <img class="logo" src="antinfo-logo.svg" alt="Antinfo by SAG Labs">
+  <h2>Coming soon for Mac.</h2>
+  <p class="lede">Antinfo is being tested now and will be ready to download soon. When it launches, its code will be published under the GNU GPL, so anyone can read it, build it and check exactly what it does.</p>
+ </div>
+</section>
+
+<footer><div class="in"><span>Antinfo is made by <a href="https://saglabs.dev/">SAG Labs</a>.</span><span>© 2026 SAG Labs</span></div></footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
