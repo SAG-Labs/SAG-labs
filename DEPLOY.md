@@ -77,3 +77,8 @@ Any static host works: publish each `sites/` folder as it is. GitHub Pages would
 repository to be public on SAG-Labs' plan, which is why Cloudflare Pages is the suggestion here.
 The `_headers` file only works on Cloudflare Pages and Netlify; elsewhere the pages still make no
 outside requests, they just lack that extra safety net.
+
+Cloudflare's own guides, in case its menus have moved:
+[Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/),
+[custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) and
+[drag and drop](https://developers.cloudflare.com/pages/get-started/direct-upload/).
