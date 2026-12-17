@@ -1,107 +1,73 @@
 # Putting the websites online
 
-The host is **Cloudflare Pages**: free, HTTPS included, and it can publish from a private GitHub
-repository, so nothing has to be made public. It takes about 15 minutes, plus however long your
-domain registrar takes to switch nameservers.
+Both sites are hosted free by **GitHub Pages**, one repository each, under SAG-Labs:
 
-You need a Cloudflare account (free) and your Namecheap sign-in.
+| Repository | Website | Folder GitHub publishes |
+| --- | --- | --- |
+| `SAG-Labs/saglabs.dev` (this one) | https://saglabs.dev | `docs/` |
+| `SAG-Labs/antinfo.saglabs.dev` | https://antinfo.saglabs.dev | `docs/` |
 
-## 1. Move saglabs.dev's DNS to Cloudflare
+The repositories are public, because GitHub Pages needs that on SAG-Labs' free plan. They only
+hold the websites, which anyone can already read in their browser. Antinfo's own code stays in its
+private repository.
 
-`saglabs.dev` is registered at **Namecheap**, which keeps it. Only the DNS (the address book that
-says where the website lives) moves to Cloudflare, because Cloudflare can only serve the bare
-`saglabs.dev` (without `www.` or `antinfo.`) when it runs the domain's DNS.
+`saglabs.dev` stays registered at **Namecheap** and keeps using Namecheap's DNS. You only add a
+few records there.
 
-**In Namecheap, first:**
+## 1. Turn on GitHub Pages (once per repository)
+
+In each repository on GitHub:
+
+1. Open **Settings** > **Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, the branch to
+   `main` and the folder to `/docs`, and click **Save**.
+3. Under **Custom domain**, type `saglabs.dev` (or `antinfo.saglabs.dev` in the other repository)
+   and click **Save**. GitHub says the DNS check failed until part 2 is done; that's expected.
+
+Do this before part 2: GitHub asks for the domain first, so nobody else can claim it in between.
+
+Optional, but GitHub recommends it: in **SAG-Labs' organization settings** > **Pages**, click
+**Add a domain**, type `saglabs.dev`, and add the TXT record it shows in Namecheap (same place as
+part 2). That stops anyone else's GitHub site from ever using your domain.
+
+## 2. Point the domain at GitHub, in Namecheap
 
 1. Sign in at https://www.namecheap.com, open **Domain List**, and click **Manage** next to
-   `saglabs.dev`.
-2. Open the **Advanced DNS** tab. If there's a **DNSSEC** switch and it's on, turn it off.
-   (Cloudflare can turn it back on later.) Leave this tab open.
+   `saglabs.dev`. Leave **Nameservers** on **Namecheap BasicDNS**.
+2. Open the **Advanced DNS** tab. Under **Host records**, delete the records for `@` and `www`
+   that are already there: the **URL Redirect** record (to `http://www.saglabs.dev/`) and any
+   parking-page record. They'd clash with the new ones.
+3. Click **Add New Record** for each row below. Leave TTL on **Automatic**.
 
-**In Cloudflare:**
-
-3. Go to https://dash.cloudflare.com and sign in, or create a free account.
-4. Click **Add a domain** (it may say **Onboard a domain**), type `saglabs.dev`, and click
-   **Continue**. Pick the **Free** plan.
-5. Cloudflare lists the DNS records it copied from Namecheap. Delete any record named
-   `saglabs.dev` (or `@`) or `www`: they're Namecheap's redirect and parking page, and they'd get in
-   the way of the new site. Nothing else uses the domain yet (there are no email records), so
-   nothing breaks. Click **Continue**.
-6. Cloudflare shows two nameservers ending in `.ns.cloudflare.com`. Keep this tab open.
-
-**Back in Namecheap:**
-
-7. On the **Domain** tab, find **NAMESERVERS**. Change **Namecheap BasicDNS** to **Custom DNS**,
-   type in Cloudflare's two nameservers (one per box, nothing else), and click the **green
-   checkmark** to save. The redirect from `saglabs.dev` to `www.saglabs.dev` stops working at this
-   point; that's expected, the new site replaces it.
-
-**Back in Cloudflare:**
-
-8. Click **Check nameservers**. Cloudflare emails you when `saglabs.dev` is **Active**. That's
-   often under an hour, and can take up to a day.
-
-## 2. Create the two sites
-
-Do this twice, once for each site.
-
-1. In the Cloudflare dashboard, open **Workers & Pages**.
-2. Click **Create application**, choose the **Pages** tab, then **Connect to Git**.
-3. Sign in with GitHub. When GitHub asks where to install Cloudflare Pages, pick **SAG-Labs**,
-   choose **Only select repositories**, select `saglabs-websites`, and click **Install &
-   Authorize**. (Only the first time.)
-4. Pick `saglabs-websites` and click **Begin setup**.
-5. Fill in the settings from the table below and leave everything else as it is:
-
-   | Setting | First site | Second site |
+   | Type | Host | Value |
    | --- | --- | --- |
-   | Project name | `saglabs` | `antinfo` |
-   | Production branch | `main` | `main` |
-   | Framework preset | None | None |
-   | Build command | *(leave empty)* | *(leave empty)* |
-   | Build output directory | `sites/saglabs.dev` | `sites/antinfo.saglabs.dev` |
+   | A Record | `@` | `185.199.108.153` |
+   | A Record | `@` | `185.199.109.153` |
+   | A Record | `@` | `185.199.110.153` |
+   | A Record | `@` | `185.199.111.153` |
+   | CNAME Record | `www` | `sag-labs.github.io` |
+   | CNAME Record | `antinfo` | `sag-labs.github.io` |
 
-6. Click **Save and Deploy**. After a minute it shows a test address ending in `.pages.dev`.
-   Open it to check the page.
+   Optional, for visitors on IPv6: four **AAAA Record** rows for host `@`, with values
+   `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`.
 
-From now on, each change merged into `main` publishes both sites again by itself.
+4. Click **Save All Changes**.
 
-## 3. Point the domains at them
+## 3. Turn on HTTPS
 
-Once `saglabs.dev` shows as **Active** in Cloudflare:
+Within about half an hour, each repository's **Settings** > **Pages** shows that the DNS check
+passed. GitHub then gets a certificate for the domain by itself, which can take up to a day. When
+the **Enforce HTTPS** box can be ticked, tick it. Addresses ending in `.dev` only ever open over
+HTTPS, so the sites appear once the certificate is ready.
 
-1. **Workers & Pages** > **saglabs** > **Custom domains** > **Set up a custom domain**. Type
-   `saglabs.dev`, click **Continue**, then **Activate domain**.
-2. Optional: do the same with `www.saglabs.dev`, so the `www.` address works too.
-3. **Workers & Pages** > **antinfo** > **Custom domains** > **Set up a custom domain**. Type
-   `antinfo.saglabs.dev`, click **Continue**, then **Activate domain**.
+`www.saglabs.dev` then goes to `saglabs.dev` by itself.
 
-Cloudflare adds the DNS records and the HTTPS certificates itself. After a few minutes,
-https://saglabs.dev and https://antinfo.saglabs.dev open the new pages.
+## Changing the sites later
 
-Leave **Web Analytics** off in the projects' settings, so visitors aren't counted or tracked.
-Once everything works, you can turn DNSSEC back on in Cloudflare under **DNS** > **Settings**;
-it then shows a record to paste into Namecheap's **Advanced DNS** > **DNSSEC**.
-
-## Without the GitHub repository
-
-If you'd rather not connect GitHub: in **Workers & Pages**, click **Create application** >
-**Get started** > **Drag and drop your files**, give the project the same name as above, and drop
-in the folder `sites/saglabs.dev` (or `sites/antinfo.saglabs.dev`), then **Deploy site**. Part 3
-is the same. Each later change means opening the project, clicking **Create a new deployment**
-and dropping in the folder again.
-
-## Other hosts
-
-Any static host works: publish each `sites/` folder as it is. GitHub Pages would need the
-repository to be public on SAG-Labs' plan, which is why Cloudflare Pages is the suggestion here.
-The `_headers` file only works on Cloudflare Pages and Netlify; elsewhere the pages still make no
-outside requests, they just lack that extra safety net.
+The templates for both sites are in this repository (see [README.md](README.md)). After
+`node source/build.mjs ../antinfo.saglabs.dev/docs`, commit `docs/` here and `docs/` in the
+antinfo.saglabs.dev repository. GitHub publishes each push to `main` within a minute or two.
 
 The companies' own guides, in case their menus have moved:
-[Namecheap: change nameservers](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-can-i-change-the-nameservers-for-my-domain),
-[Cloudflare: change nameservers](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/),
-[Pages from Git](https://developers.cloudflare.com/pages/get-started/git-integration/),
-[custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) and
-[drag and drop](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+[GitHub: custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),
+[Namecheap: pointing a domain to GitHub Pages](https://www.namecheap.com/support/knowledgebase/article.aspx/9645/2208/how-to-set-up-a-custom-domain-for-your-website/).

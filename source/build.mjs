@@ -1,6 +1,11 @@
-// Builds both websites into ../sites/<domain>/ from the templates here.
+// Builds both websites from the templates here:
 //
-//   node source/build.mjs
+//   node source/build.mjs [path for antinfo.saglabs.dev]
+//
+// saglabs.dev is built into docs/ in this repository, which GitHub Pages publishes.
+// antinfo.saglabs.dev is built into build/antinfo.saglabs.dev/ (not committed), or into the path
+// given, such as ../antinfo.saglabs.dev/docs, the docs/ folder of the SAG-Labs/antinfo.saglabs.dev
+// repository, which GitHub Pages publishes.
 //
 // A template is any *.tpl.html file. In it, {{p:file}} pastes in source/shared/<file>, and
 // {{i:name}} becomes the Lucide line icon of that name, from source/icons.json. Every other
@@ -15,8 +20,8 @@ const root = join(here, '..');
 const ICONS = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8'));
 const SHARED = ['site.js', 'antinfo-logo.svg'];
 const SITES = [
-  { domain: 'antinfo.saglabs.dev', dir: 'antinfo' },
-  { domain: 'saglabs.dev', dir: 'saglabs' },
+  { domain: 'antinfo.saglabs.dev', dir: 'antinfo', out: process.argv[2] || join(root, 'build', 'antinfo.saglabs.dev') },
+  { domain: 'saglabs.dev', dir: 'saglabs', out: join(root, 'docs') },
 ];
 
 const missing = new Set();
@@ -40,7 +45,7 @@ const copyDir = (from, to) => {
 
 for (const site of SITES) {
   const src = join(here, site.dir);
-  const out = join(root, 'sites', site.domain);
+  const out = site.out;
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   for (const f of readdirSync(src)) {
@@ -50,7 +55,7 @@ for (const site of SITES) {
   }
   for (const f of SHARED) copyFileSync(join(here, 'shared', f), join(out, f));
   copyDir(join(here, 'shared', 'fonts'), join(out, 'fonts'));
-  console.log('built', site.domain);
+  console.log('built', site.domain, 'into', out);
 }
 if (missing.size) {
   console.error('Icons missing from source/icons.json:', [...missing].join(', '));
