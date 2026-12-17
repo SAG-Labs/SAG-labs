@@ -4,7 +4,7 @@
 //
 // saglabs.dev is built into docs/ in this repository, which GitHub Pages publishes.
 // antinfo.saglabs.dev is built into build/antinfo.saglabs.dev/ (not committed), or into the path
-// given, such as ../antinfo.saglabs.dev/docs, the docs/ folder of the SAG-Labs/antinfo.saglabs.dev
+// given, such as ../Antinfo-web/docs, the docs/ folder of the SAG-Labs/Antinfo-web
 // repository, which GitHub Pages publishes.
 //
 // A template is any *.tpl.html file. In it, {{p:file}} pastes in source/shared/<file>, and

@@ -4,8 +4,8 @@ Both sites are hosted free by **GitHub Pages**, one repository each, under SAG-L
 
 | Repository | Website | Folder GitHub publishes |
 | --- | --- | --- |
-| `SAG-Labs/saglabs.dev` (this one) | https://saglabs.dev | `docs/` |
-| `SAG-Labs/antinfo.saglabs.dev` | https://antinfo.saglabs.dev | `docs/` |
+| `SAG-Labs/SAG-labs` (this one) | https://saglabs.dev | `docs/` |
+| `SAG-Labs/Antinfo-web` | https://antinfo.saglabs.dev | `docs/` |
 
 The repositories are public, because GitHub Pages needs that on SAG-Labs' free plan. They only
 hold the websites, which anyone can already read in their browser. Antinfo's own code stays in its
@@ -82,8 +82,8 @@ HTTPS, so the sites appear once the certificate is ready.
 ## Changing the sites later
 
 The templates for both sites are in this repository (see [README.md](README.md)). After
-`node source/build.mjs ../antinfo.saglabs.dev/docs`, commit `docs/` here and `docs/` in the
-antinfo.saglabs.dev repository. GitHub publishes each push to `main` within a minute or two.
+`node source/build.mjs ../Antinfo-web/docs`, commit `docs/` here and `docs/` in the
+Antinfo-web repository. GitHub publishes each push to `main` within a minute or two.
 
 The companies' own guides, in case their menus have moved:
 [GitHub: custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),

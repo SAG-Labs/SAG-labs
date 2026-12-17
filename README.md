@@ -9,7 +9,7 @@ https://antinfo.saglabs.dev. Plain HTML and CSS with one small script.
 | `source/` | The templates for both websites, and the script that builds them |
 
 antinfo.saglabs.dev is published from its own repository,
-[SAG-Labs/antinfo.saglabs.dev](https://github.com/SAG-Labs/antinfo.saglabs.dev), because GitHub
+[SAG-Labs/Antinfo-web](https://github.com/SAG-Labs/Antinfo-web), because GitHub
 Pages gives each repository one address. Its pages are built from the templates here. How the
 domains are set up: [DEPLOY.md](DEPLOY.md).
 
@@ -30,11 +30,11 @@ domains are set up: [DEPLOY.md](DEPLOY.md).
 
 ## Changing a page
 
-Edit the templates in `source/`, then build both sites. With the antinfo.saglabs.dev repository
+Edit the templates in `source/`, then build both sites. With the Antinfo-web repository
 next to this one:
 
 ```sh
-node source/build.mjs ../antinfo.saglabs.dev/docs
+node source/build.mjs ../Antinfo-web/docs
 ```
 
 Then commit `docs/` in both repositories. Without the path, Antinfo's site is built into
