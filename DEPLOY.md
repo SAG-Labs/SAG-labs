@@ -4,24 +4,43 @@ The host is **Cloudflare Pages**: free, HTTPS included, and it can publish from 
 repository, so nothing has to be made public. It takes about 15 minutes, plus however long your
 domain registrar takes to switch nameservers.
 
-You need a Cloudflare account (free) and access to the place where you bought `saglabs.dev`.
+You need a Cloudflare account (free) and your Namecheap sign-in.
 
 ## 1. Move saglabs.dev's DNS to Cloudflare
 
-Cloudflare can only serve the bare `saglabs.dev` (without `www.` or `antinfo.`) when it runs the
-domain's DNS. Skip this part if you bought the domain from Cloudflare.
+`saglabs.dev` is registered at **Namecheap**, which keeps it. Only the DNS (the address book that
+says where the website lives) moves to Cloudflare, because Cloudflare can only serve the bare
+`saglabs.dev` (without `www.` or `antinfo.`) when it runs the domain's DNS.
 
-1. Go to https://dash.cloudflare.com and sign in, or create a free account.
-2. Click **Add a domain** (or **Onboard a domain**), type `saglabs.dev`, and click **Continue**.
-3. Pick the **Free** plan.
-4. Cloudflare copies the domain's existing DNS records. If you use the domain for email, check
-   the `MX` records are in the list, then click **Continue**.
-5. Cloudflare shows two nameservers, such as `ada.ns.cloudflare.com`. Keep this tab open.
-6. In another tab, sign in where you bought `saglabs.dev`, open the domain's **Nameservers**
-   setting, choose custom nameservers, and paste in Cloudflare's two in place of the old ones.
-   Save.
-7. Back in Cloudflare, click **Check nameservers**. Cloudflare emails you when the domain is
-   **Active**. That's often a few minutes, and can take up to a day.
+**In Namecheap, first:**
+
+1. Sign in at https://www.namecheap.com, open **Domain List**, and click **Manage** next to
+   `saglabs.dev`.
+2. Open the **Advanced DNS** tab. If there's a **DNSSEC** switch and it's on, turn it off.
+   (Cloudflare can turn it back on later.) Leave this tab open.
+
+**In Cloudflare:**
+
+3. Go to https://dash.cloudflare.com and sign in, or create a free account.
+4. Click **Add a domain** (it may say **Onboard a domain**), type `saglabs.dev`, and click
+   **Continue**. Pick the **Free** plan.
+5. Cloudflare lists the DNS records it copied from Namecheap. Delete any record named
+   `saglabs.dev` (or `@`) or `www`: they're Namecheap's redirect and parking page, and they'd get in
+   the way of the new site. Nothing else uses the domain yet (there are no email records), so
+   nothing breaks. Click **Continue**.
+6. Cloudflare shows two nameservers ending in `.ns.cloudflare.com`. Keep this tab open.
+
+**Back in Namecheap:**
+
+7. On the **Domain** tab, find **NAMESERVERS**. Change **Namecheap BasicDNS** to **Custom DNS**,
+   type in Cloudflare's two nameservers (one per box, nothing else), and click the **green
+   checkmark** to save. The redirect from `saglabs.dev` to `www.saglabs.dev` stops working at this
+   point; that's expected, the new site replaces it.
+
+**Back in Cloudflare:**
+
+8. Click **Check nameservers**. Cloudflare emails you when `saglabs.dev` is **Active**. That's
+   often under an hour, and can take up to a day.
 
 ## 2. Create the two sites
 
@@ -62,6 +81,8 @@ Cloudflare adds the DNS records and the HTTPS certificates itself. After a few m
 https://saglabs.dev and https://antinfo.saglabs.dev open the new pages.
 
 Leave **Web Analytics** off in the projects' settings, so visitors aren't counted or tracked.
+Once everything works, you can turn DNSSEC back on in Cloudflare under **DNS** > **Settings**;
+it then shows a record to paste into Namecheap's **Advanced DNS** > **DNSSEC**.
 
 ## Without the GitHub repository
 
@@ -78,7 +99,9 @@ repository to be public on SAG-Labs' plan, which is why Cloudflare Pages is the 
 The `_headers` file only works on Cloudflare Pages and Netlify; elsewhere the pages still make no
 outside requests, they just lack that extra safety net.
 
-Cloudflare's own guides, in case its menus have moved:
-[Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/),
+The companies' own guides, in case their menus have moved:
+[Namecheap: change nameservers](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-can-i-change-the-nameservers-for-my-domain),
+[Cloudflare: change nameservers](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/),
+[Pages from Git](https://developers.cloudflare.com/pages/get-started/git-integration/),
 [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) and
 [drag and drop](https://developers.cloudflare.com/pages/get-started/direct-upload/).
