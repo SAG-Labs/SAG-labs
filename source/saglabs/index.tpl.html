@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>SAG Labs</title>
-<meta name="description" content="SAG Labs makes Antinfo, a private, fast browser for the Mac, and Rust Engine, a web rendering engine built from scratch.">
+<meta name="description" content="SAG Labs makes software that puts people first: private, honest and explained in plain English. Our first product is Antinfo, a private, fast browser for the Mac.">
 <link rel="canonical" href="https://saglabs.dev/">
 <meta name="theme-color" content="#0f0f12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SAG Labs">
 <meta property="og:title" content="SAG Labs">
-<meta property="og:description" content="Building the browser, from the engine up. Makers of Antinfo, coming soon for Mac.">
+<meta property="og:description" content="Software that puts people first. Makers of Antinfo, a private, fast browser coming soon for Mac.">
 <meta property="og:url" content="https://saglabs.dev/">
 <meta property="og:image" content="https://saglabs.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@ img{max-width:100%}
 svg.icon{flex:none;vertical-align:middle}
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--hf);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1,h2,h3{font-family:var(--hf);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:-.03em}
 h2{font-size:clamp(30px,3.4vw,44px)}
 h3{font-size:17px;line-height:1.3;letter-spacing:-.005em}
@@ -75,15 +75,12 @@ nav .links a svg{width:15px;height:15px}
 .proj{display:grid;gap:28px;margin-top:clamp(40px,5vw,64px)}
 .card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center;border-radius:20px;border:1px solid rgba(255,255,255,.1);padding:clamp(24px,3.6vw,48px);overflow:hidden;position:relative}
 .card.ai{background:linear-gradient(160deg,color-mix(in srgb,#ff5e62 24%,#141417) 0%,color-mix(in srgb,#a1c4fd 16%,#141417) 55%,color-mix(in srgb,#fbc531 18%,#141417) 100%)}
-.card.re{background:var(--card);grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .card .logo{height:clamp(52px,5vw,68px);width:auto;display:block;margin:18px 0 6px}
 .card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.02em;margin-top:18px}
 .card .txt>p{color:#cfcfd6;font-size:16px;margin-top:12px;max-width:32em}
-.card.re .txt>p{color:var(--ink2)}
 .ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
 .ticks li{display:flex;gap:12px;color:#d7d7de;font-size:15px}
 .ticks svg{color:var(--sky);margin-top:3px}
-.card.re .ticks li{color:var(--ink2)}
 .ticks q{quotes:none;color:var(--ink)}
 .card .cta{margin-top:28px}
 
@@ -92,24 +89,18 @@ nav .links a svg{width:15px;height:15px}
 .card .shot{width:118%}
 .card .win{font-size:1.52cqw}
 
-/* rust engine pipeline */
-.pipe{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
-.pipe li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:#131317;border:1px solid var(--line)}
-.pipe li b{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--sky)}
-.pipe li span{font-size:15px;font-weight:600}
-.pipe li small{display:block;font-size:13px;font-weight:400;color:var(--ink3);margin-top:1px}
-.pipe li code{font:500 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink3);background:rgba(255,255,255,.05);border-radius:6px;padding:6px 8px;white-space:nowrap}
-.pipe li:last-child{background:linear-gradient(100deg,color-mix(in srgb,#ff5e62 18%,#131317),color-mix(in srgb,#fbc531 14%,#131317));border-color:rgba(255,255,255,.14)}
-.pipe li:last-child b{color:var(--gold)}
-
-/* how */
-.sec2{background:var(--bg2)}
+/* values */
 .head{max-width:44em}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px;margin-top:clamp(40px,5vw,64px)}
-.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px;align-content:start}
-.item svg{grid-row:span 2;margin-top:1px;color:var(--sky)}
-.item p{color:var(--ink2);font-size:15px;line-height:1.55}
-
+.values{background:linear-gradient(160deg,color-mix(in srgb,#ff5e62 22%,#141417) 0%,color-mix(in srgb,#a1c4fd 15%,#141417) 55%,color-mix(in srgb,#fbc531 17%,#141417) 100%)}
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.head2 .lede{margin-top:0;color:#d7d7de}
+.vals{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vals li{background:rgba(15,15,18,.6);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px 24px 26px}
+.vals b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);color:var(--sky);margin-bottom:18px}
+.vals b svg{width:22px;height:22px}
+.vals li:first-child b{color:var(--coral)}
+.vals h3{font-size:20px;margin-bottom:8px}
+.vals p{color:#c9c9d1;font-size:15px;line-height:1.55}
 /* end */
 .end{position:relative;overflow:hidden;background:
  radial-gradient(50% 80% at 10% 100%,rgba(255,94,98,.30),transparent 70%),
@@ -127,19 +118,16 @@ footer a{text-decoration:none;color:var(--ink2)}
 footer a:hover{color:var(--ink)}
 
 @media(max-width:980px){
- .card,.card.re{grid-template-columns:minmax(0,1fr)}
- .card.re .pipe{order:2}
+ .card{grid-template-columns:minmax(0,1fr)}
  .card .shot{width:100%}
  .herorow{grid-template-columns:minmax(0,1fr);align-items:start}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .head2{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
- .grid{grid-template-columns:minmax(0,1fr)}
+ .vals{grid-template-columns:minmax(0,1fr)}
  nav .links a.hide-s{display:none}
  .ntp .hints{display:none}
- .pipe li{grid-template-columns:40px minmax(0,1fr)}
- .pipe li b{width:40px;height:40px}
- .pipe li code{display:none}
 }
 @media(prefers-reduced-motion:no-preference){.btn,nav .links a{transition:background .15s,filter .15s}}
 </style>
@@ -149,19 +137,19 @@ footer a:hover{color:var(--ink)}
 <header class="top band">
  <nav aria-label="Main">
   <div class="links">
-   <a class="hide-s" href="#projects">Projects</a><a class="hide-s" href="#how">How we build</a><a href="https://antinfo.saglabs.dev/">Antinfo{{i:arrow-up-right}}</a>
+   <a class="hide-s" href="#projects">Antinfo</a><a class="hide-s" href="#values">Our values</a><a href="https://antinfo.saglabs.dev/">antinfo.saglabs.dev{{i:arrow-up-right}}</a>
   </div>
  </nav>
  <div class="hero">
   <p class="pill"><i></i>Now building: Antinfo, coming soon for Mac</p>
   <img class="heromark" src="sag-labs.svg" alt="SAG Labs" width="231" height="60">
   <div class="herorow">
-   <h1>Building the browser, from the engine up.</h1>
+   <h1>Software that puts you first.</h1>
    <div>
-    <p class="lede">SAG Labs makes Antinfo, a private, fast browser for the Mac, and Rust Engine, a web rendering engine written from scratch to learn how browsers really work.</p>
+    <p class="lede">SAG Labs makes software that keeps your data yours, explains itself in plain English, and lets you decide how it works. Our first product is Antinfo, a private, fast browser for the Mac.</p>
     <div class="cta">
      <a class="btn main" href="https://antinfo.saglabs.dev/">Meet Antinfo {{i:arrow-right}}</a>
-     <a class="btn ghost" href="#projects">See the projects</a>
+     <a class="btn ghost" href="#values">Our values</a>
     </div>
    </div>
   </div>
@@ -171,8 +159,8 @@ footer a:hover{color:var(--ink)}
 <section class="band" id="projects">
  <div class="in">
   <div class="head">
-   <p class="kick">{{i:layers}}Projects</p>
-   <h2>What we're working on.</h2>
+   <p class="kick">{{i:layers}}What we make</p>
+   <h2>Our first product.</h2>
   </div>
   <div class="proj">
 
@@ -194,39 +182,25 @@ footer a:hover{color:var(--ink)}
     <figure class="shot" role="img" aria-label="The Antinfo window: tabs in a colored sidebar on the left, the address bar on top, and the new tab page with a large clock.">
 {{p:window.html}}    </figure>
    </article>
-
-   <article class="card re" aria-labelledby="engine-name">
-    <ol class="pipe" aria-label="How Rust Engine turns a page into a picture">
-     <li><b>{{i:file-code}}</b><span>Read the HTML<small>Parsed by hand into a tree of elements</small></span><code>dom</code></li>
-     <li><b>{{i:braces}}</b><span>Read the CSS<small>Its own parser for selectors and rules</small></span><code>css</code></li>
-     <li><b>{{i:list-tree}}</b><span>Match styles<small>Every element gets its final style</small></span><code>style</code></li>
-     <li><b>{{i:layout-dashboard}}</b><span>Lay out the page<small>Boxes, margins, padding and wrapped text</small></span><code>layout</code></li>
-     <li><b>{{i:brush}}</b><span>Paint<small>A display list, drawn into an image</small></span><code>paint</code></li>
-    </ol>
-    <div class="txt">
-     <p class="pill cool"><i></i>Experiment</p>
-     <h3 id="engine-name">Rust Engine</h3>
-     <p>A web rendering engine built from scratch. It reads HTML and CSS with parsers written by hand, works out each element's style and layout, and paints the page into an image. It began in Python and is now written in Rust.</p>
-     <p>It's an experiment in how browsers actually work, and not something to install.</p>
-    </div>
-   </article>
-
   </div>
  </div>
 </section>
 
-<section class="band sec2" id="how">
+<section class="band values" id="values">
  <div class="in">
-  <div class="head">
-   <p class="kick">{{i:compass}}How we build</p>
-   <h2>Software that stays on your side.</h2>
+  <div class="head2">
+   <div><p class="kick">{{i:heart}}Our values</p>
+   <h2>What we care about.</h2></div>
+   <p class="lede">These decide what goes into everything we make, and what never will.</p>
   </div>
-  <div class="grid">
-   <div class="item">{{i:shield}}<h3>Private by default</h3><p>No network request you didn't choose, and the sites you visit are never sent to anyone. This website has no cookies, analytics or outside fonts either.</p></div>
-   <div class="item">{{i:message-circle}}<h3>Plain English</h3><p>Every setting comes with a short, plain explanation of what it does, so nobody has to guess.</p></div>
-   <div class="item">{{i:laptop}}<h3>Native to the Mac</h3><p>The Mac's own WebKit engine, its keychain and Touch ID, and the shortcuts you already know.</p></div>
-   <div class="item">{{i:file-text}}<h3>Open at launch</h3><p>When Antinfo launches, its code will be published under the GNU GPL, so anyone can check exactly what it does.</p></div>
-  </div>
+  <ul class="vals">
+   <li><b>{{i:shield}}</b><h3>Privacy first</h3><p>Your data stays on your device. Our software never makes a network request you didn't choose, and never sends the sites you visit to anyone. This website has no cookies, analytics or outside fonts either.</p></li>
+   <li><b>{{i:users}}</b><h3>Customers come first</h3><p>We build for the people who use our software, not for advertisers. No ads, no tracking, and no account needed. Sensible defaults for everyone, and every setting that matters is yours to change.</p></li>
+   <li><b>{{i:scale}}</b><h3>Honest, always</h3><p>Every feature says what it does and what it can't do. No dark patterns, no hidden catches, and no numbers we made up.</p></li>
+   <li><b>{{i:message-circle}}</b><h3>Plain English</h3><p>Every setting comes with a short, plain explanation of what it does, so nobody has to guess or look it up.</p></li>
+   <li><b>{{i:sliders-horizontal}}</b><h3>Your choice</h3><p>Keep the features you use and uninstall the rest. Anything you remove leaves completely, and comes back as it was if you want it again.</p></li>
+   <li><b>{{i:file-text}}</b><h3>Open at launch</h3><p>When Antinfo launches, its code will be published under the GNU GPL, so anyone can read it and check exactly what it does.</p></li>
+  </ul>
  </div>
 </section>
 
