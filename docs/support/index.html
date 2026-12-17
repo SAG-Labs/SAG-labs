@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Support · SAG Labs</title>
+<meta name="description" content="Get help with Antinfo or write to SAG Labs.">
+<link rel="canonical" href="https://saglabs.dev/support/">
+<meta name="theme-color" content="#0f0f12">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0f0f12;--bg2:#15151a;--card:#1b1b21;--ink:#f3f3f5;--ink2:#bdbdc6;--ink3:#9d9da6;--line:rgba(255,255,255,.09);--coral:#ff5e62;--sky:#a1c4fd;--gold:#fbc531;
+--hf:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--bf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Inter,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+svg.icon{flex:none;vertical-align:middle}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--hf);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.4vw,56px)}
+h2{font-size:clamp(24px,2.4vw,30px)}
+p{margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:36em;margin-top:18px}
+.top{background:
+ radial-gradient(55% 90% at 0% 0%,rgba(255,94,98,.28),transparent 70%),
+ radial-gradient(50% 80% at 100% 20%,rgba(161,196,253,.2),transparent 70%),var(--bg);padding-bottom:clamp(24px,3vw,40px)}
+nav{display:flex;align-items:center;gap:24px;padding-block:22px;max-width:1240px;margin-inline:auto}
+nav .home{display:flex;border-radius:6px}
+nav .home img{height:var(--logo-h,40px);width:auto;display:block}
+nav .links{display:flex;gap:4px;margin-left:auto;margin-right:-12px}
+nav .links a{text-decoration:none;color:var(--ink2);font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+nav .links a[aria-current]{color:var(--ink)}
+.kick{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:15px;margin:clamp(24px,4vw,48px) 0 16px}
+.kick svg{color:var(--coral)}
+.body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start;padding-block:clamp(24px,3vw,40px) clamp(48px,6vw,88px)}
+.faq h2,.write h2{margin-bottom:8px}
+.faq>p{color:var(--ink2)}
+.qs{margin-top:20px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;font-weight:600;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary svg{color:var(--ink3);transition:transform .15s}
+details[open] summary svg{transform:rotate(180deg)}
+details .a{padding:0 0 18px;color:var(--ink2);font-size:15px;max-width:40em}
+details .a p+p{margin-top:10px}
+details b{color:var(--ink);font-weight:600}
+.cards{display:grid;gap:16px;margin-top:20px}
+.go{display:flex;align-items:center;gap:16px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.go:hover{background:#202027}
+.go b{display:block;font-size:16px}
+.go small{display:block;color:var(--ink2);font-size:14px}
+.go>svg{color:var(--sky);width:22px;height:22px}
+.go>svg:last-child{margin-left:auto;color:var(--ink3);width:18px;height:18px}
+.write{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,28px);box-shadow:0 24px 48px -16px rgba(0,0,0,.5);position:sticky;top:24px}
+.write>p{color:var(--ink2);font-size:15px}
+form{display:grid;gap:16px;margin-top:20px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--ink3);margin-left:4px}
+input,select,textarea{font:16px/1.4 var(--bf);color:var(--ink);background:#121216;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:150px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1 var(--bf);text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:var(--ink);color:#111114}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+.btn:hover{filter:brightness(1.08)}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.addr code{font:600 15px/1.2 var(--bf);color:var(--ink)}
+.addr .btn{min-height:36px;padding:0 12px;font-size:13px}
+[hidden]{display:none!important}
+.done{display:grid;gap:10px;margin-top:4px;padding:16px;border-radius:12px;background:rgba(110,231,168,.08);border:1px solid rgba(110,231,168,.25);font-size:14px;color:#d7f5e6}
+.done textarea{min-height:120px;font-size:14px;color:var(--ink2)}
+.done .btn{justify-self:start}
+.status{min-height:1.4em;font-size:14px;color:var(--sky)}
+.fine{font-size:13px;color:var(--ink3);margin-top:14px}
+footer{padding:28px max(5vw,16px);color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink2);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.write{position:static}}
+@media(prefers-reduced-motion:reduce){summary svg{transition:none}}
+
+nav .home{--logo-h:30px}
+.cards+.qs{margin-top:28px}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <nav aria-label="Main">
+  <a class="home" href="../"><img src="../sag-labs.svg" alt="SAG Labs, home" width="231" height="60"></a>
+  <div class="links"><a href="../">Home</a><a href="./" aria-current="page">Support</a></div>
+ </nav>
+ <div class="in">
+  <p class="kick"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>Support</p>
+  <h1>How can we help?</h1>
+  <p class="lede">Find answers about Antinfo, or write to us about anything else.</p>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in body">
+  <section class="faq" aria-labelledby="faq-title">
+   <h2 id="faq-title">Get help</h2>
+   <div class="cards">
+    <a class="go" href="https://antinfo.saglabs.dev/support/"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg><span><b>Help with Antinfo</b><small>Answers to common questions about the browser</small></span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+   </div>
+   <div class="qs">
+    <details><summary>Where can I download Antinfo?<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">
+     <p>Antinfo is coming soon for Mac. There's no download yet, so a site offering one isn't us. When it's ready, you'll find it on <a href="https://antinfo.saglabs.dev/">antinfo.saglabs.dev</a>.</p>
+    </div></details>
+    <details><summary>I found a security problem.<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">
+     <p>Thank you. Choose <b>Security problem</b> as the topic and tell us how to see it happen. Please keep it to yourself until we've had a chance to fix it.</p>
+    </div></details>
+    <details><summary>Does this website collect anything about me?<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="a">
+     <p>No. It has no cookies, no analytics and nothing loaded from other sites, and the form here sends nothing by itself: it opens your own email app. If you write to us, your email is used only to answer you.</p>
+    </div></details>
+   </div>
+  </section>
+
+  <section class="write" aria-labelledby="write-title">
+   <h2 id="write-title">Write to us</h2>
+   <p>Tell us what you need, and we'll reply by email.</p>
+   <form id="support-form" data-to="support@saglabs.dev" data-site="saglabs.dev" novalidate>
+    <label for="support-topic">What's it about?
+     <select id="support-topic">
+      <option>Help with Antinfo</option>
+      <option>Security problem</option>
+      <option>Business or press</option>
+      <option>Something else</option>
+     </select>
+    </label>
+    <label for="support-message">Your message
+     <textarea id="support-message" required></textarea>
+    </label>
+    <label for="support-name"><span>Your name <small>Optional</small></span>
+     <input id="support-name" autocomplete="name">
+    </label>
+    <button class="btn main" type="submit"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Open in my email app</button>
+    <p class="status" id="support-status" role="status" aria-live="polite"></p>
+    <div class="done" id="support-done" hidden>
+     <p>Your email app should open with the message ready to send. If it didn't, copy the message and send it to support@saglabs.dev from any email account.</p>
+     <label for="support-text">Your message<textarea id="support-text" readonly></textarea></label>
+     <button class="btn ghost" type="button" data-copy="message"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy message</button>
+    </div>
+   </form>
+   <p class="addr">Or write to <code>support@saglabs.dev</code><button class="btn ghost" type="button" data-copy="address"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copy address</button></p>
+   <p class="fine">Please never send passwords or verification codes. We'll never ask for them.</p>
+  </section>
+ </div>
+</main>
+
+<footer><div class="in"><span><a href="../">SAG Labs</a> · <a href="https://antinfo.saglabs.dev/">Antinfo</a></span><span>© 2026 SAG Labs</span></div></footer>
+
+<script src="../support.js" defer></script>
+</body>
+</html>

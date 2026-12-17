@@ -53,7 +53,24 @@ part 2). That stops anyone else's GitHub site from ever using your domain.
 
 4. Click **Save All Changes**.
 
-## 3. Turn on HTTPS
+## 3. Make support@saglabs.dev reach you
+
+Both sites' **Support** pages send messages to `support@saglabs.dev`. Namecheap forwards that
+address to your own inbox for free, so your personal address never appears on the sites.
+
+1. In Namecheap, on the **Advanced DNS** tab, find **Mail Settings** and choose **Email
+   Forwarding**. Click **Save All Changes**. (This adds the mail records; it doesn't touch the
+   website records from part 2.)
+2. On the **Domain** tab, find **Redirect Email** and click **Add Forwarder**. Type `support` as
+   the **Alias**, your own email address as **Forward to**, and click the green checkmark.
+3. After about an hour, test it: send an email to `support@saglabs.dev` from a different
+   address than the one it forwards to, and check it arrives.
+
+When you reply, the person sees the address you reply from. To reply as `support@saglabs.dev`
+instead, add it in your email app's "Send mail as" (in Gmail: **Settings** > **Accounts and
+Import** > **Send mail as**).
+
+## 4. Turn on HTTPS
 
 Within about half an hour, each repository's **Settings** > **Pages** shows that the DNS check
 passed. GitHub then gets a certificate for the domain by itself, which can take up to a day. When
@@ -70,4 +87,5 @@ antinfo.saglabs.dev repository. GitHub publishes each push to `main` within a mi
 
 The companies' own guides, in case their menus have moved:
 [GitHub: custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),
-[Namecheap: pointing a domain to GitHub Pages](https://www.namecheap.com/support/knowledgebase/article.aspx/9645/2208/how-to-set-up-a-custom-domain-for-your-website/).
+[Namecheap: pointing a domain to GitHub Pages](https://www.namecheap.com/support/knowledgebase/article.aspx/9645/2208/how-to-set-up-a-custom-domain-for-your-website/),
+[Namecheap: free email forwarding](https://www.namecheap.com/support/knowledgebase/article.aspx/308/2214/how-to-set-up-free-email-forwarding/).

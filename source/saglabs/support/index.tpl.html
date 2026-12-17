@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Support · SAG Labs</title>
+<meta name="description" content="Get help with Antinfo or write to SAG Labs.">
+<link rel="canonical" href="https://saglabs.dev/support/">
+<meta name="theme-color" content="#0f0f12">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+{{p:support.css}}
+nav .home{--logo-h:30px}
+.cards+.qs{margin-top:28px}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <nav aria-label="Main">
+  <a class="home" href="../"><img src="../sag-labs.svg" alt="SAG Labs, home" width="231" height="60"></a>
+  <div class="links"><a href="../">Home</a><a href="./" aria-current="page">Support</a></div>
+ </nav>
+ <div class="in">
+  <p class="kick">{{i:life-buoy}}Support</p>
+  <h1>How can we help?</h1>
+  <p class="lede">Find answers about Antinfo, or write to us about anything else.</p>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in body">
+  <section class="faq" aria-labelledby="faq-title">
+   <h2 id="faq-title">Get help</h2>
+   <div class="cards">
+    <a class="go" href="https://antinfo.saglabs.dev/support/">{{i:life-buoy}}<span><b>Help with Antinfo</b><small>Answers to common questions about the browser</small></span>{{i:arrow-right}}</a>
+   </div>
+   <div class="qs">
+    <details><summary>Where can I download Antinfo?{{i:chevron-down}}</summary><div class="a">
+     <p>Antinfo is coming soon for Mac. There's no download yet, so a site offering one isn't us. When it's ready, you'll find it on <a href="https://antinfo.saglabs.dev/">antinfo.saglabs.dev</a>.</p>
+    </div></details>
+    <details><summary>I found a security problem.{{i:chevron-down}}</summary><div class="a">
+     <p>Thank you. Choose <b>Security problem</b> as the topic and tell us how to see it happen. Please keep it to yourself until we've had a chance to fix it.</p>
+    </div></details>
+    <details><summary>Does this website collect anything about me?{{i:chevron-down}}</summary><div class="a">
+     <p>No. It has no cookies, no analytics and nothing loaded from other sites, and the form here sends nothing by itself: it opens your own email app. If you write to us, your email is used only to answer you.</p>
+    </div></details>
+   </div>
+  </section>
+
+  <section class="write" aria-labelledby="write-title">
+   <h2 id="write-title">Write to us</h2>
+   <p>Tell us what you need, and we'll reply by email.</p>
+   <form id="support-form" data-to="support@saglabs.dev" data-site="saglabs.dev" novalidate>
+    <label for="support-topic">What's it about?
+     <select id="support-topic">
+      <option>Help with Antinfo</option>
+      <option>Security problem</option>
+      <option>Business or press</option>
+      <option>Something else</option>
+     </select>
+    </label>
+    <label for="support-message">Your message
+     <textarea id="support-message" required></textarea>
+    </label>
+    <label for="support-name"><span>Your name <small>Optional</small></span>
+     <input id="support-name" autocomplete="name">
+    </label>
+    <button class="btn main" type="submit">{{i:mail}}Open in my email app</button>
+    <p class="status" id="support-status" role="status" aria-live="polite"></p>
+    <div class="done" id="support-done" hidden>
+     <p>Your email app should open with the message ready to send. If it didn't, copy the message and send it to support@saglabs.dev from any email account.</p>
+     <label for="support-text">Your message<textarea id="support-text" readonly></textarea></label>
+     <button class="btn ghost" type="button" data-copy="message">{{i:copy}}Copy message</button>
+    </div>
+   </form>
+   <p class="addr">Or write to <code>support@saglabs.dev</code><button class="btn ghost" type="button" data-copy="address">{{i:copy}}Copy address</button></p>
+   <p class="fine">Please never send passwords or verification codes. We'll never ask for them.</p>
+  </section>
+ </div>
+</main>
+
+<footer><div class="in"><span><a href="../">SAG Labs</a> · <a href="https://antinfo.saglabs.dev/">Antinfo</a></span><span>© 2026 SAG Labs</span></div></footer>
+
+<script src="../support.js" defer></script>
+</body>
+</html>

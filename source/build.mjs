@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const ICONS = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8'));
-const SHARED = ['site.js', 'antinfo-logo.svg'];
+const SHARED = ['site.js', 'support.js', 'antinfo-logo.svg'];
 const SITES = [
   { domain: 'antinfo.saglabs.dev', dir: 'antinfo', out: process.argv[2] || join(root, 'build', 'antinfo.saglabs.dev') },
   { domain: 'saglabs.dev', dir: 'saglabs', out: join(root, 'docs') },
@@ -43,16 +43,23 @@ const copyDir = (from, to) => {
   }
 };
 
+// Renders every template in a site's folder and its subfolders (such as support/), and copies
+// everything else.
+const buildDir = (from, to) => {
+  mkdirSync(to, { recursive: true });
+  for (const f of readdirSync(from)) {
+    if (f.endsWith('.tpl.html')) writeFileSync(join(to, f.replace('.tpl.html', '.html')), render(readFileSync(join(from, f), 'utf8')));
+    else if (statSync(join(from, f)).isDirectory()) buildDir(join(from, f), join(to, f));
+    else copyFileSync(join(from, f), join(to, f));
+  }
+};
+
 for (const site of SITES) {
   const src = join(here, site.dir);
   const out = site.out;
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const f of readdirSync(src)) {
-    if (f.endsWith('.tpl.html')) writeFileSync(join(out, f.replace('.tpl.html', '.html')), render(readFileSync(join(src, f), 'utf8')));
-    else if (statSync(join(src, f)).isDirectory()) copyDir(join(src, f), join(out, f));
-    else copyFileSync(join(src, f), join(out, f));
-  }
+  buildDir(src, out);
   for (const f of SHARED) copyFileSync(join(here, 'shared', f), join(out, f));
   copyDir(join(here, 'shared', 'fonts'), join(out, 'fonts'));
   console.log('built', site.domain, 'into', out);

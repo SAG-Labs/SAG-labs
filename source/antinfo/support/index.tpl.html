@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Antinfo support</title>
+<meta name="description" content="Answers to common questions about Antinfo, the private, fast browser for the Mac, and a way to write to us.">
+<link rel="canonical" href="https://antinfo.saglabs.dev/support/">
+<meta name="theme-color" content="#0f0f12">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+{{p:support.css}}
+nav .home{--logo-h:44px}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <nav aria-label="Main">
+  <a class="home" href="../"><img src="../antinfo-logo.svg" alt="Antinfo, home" width="944" height="478"></a>
+  <div class="links"><a href="../">Home</a><a href="./" aria-current="page">Support</a></div>
+ </nav>
+ <div class="in">
+  <p class="kick">{{i:life-buoy}}Support</p>
+  <h1>How can we help?</h1>
+  <p class="lede">Answers to the questions people ask most, and a way to write to us when they don't cover yours.</p>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in body">
+  <section class="faq" aria-labelledby="faq-title">
+   <h2 id="faq-title">Common questions</h2>
+   <div class="qs">
+    <details><summary>When can I get Antinfo?{{i:chevron-down}}</summary><div class="a">
+     <p>Antinfo is being tested now and is coming soon for Mac. There's no download yet, so a site offering one isn't us. When it's ready, you'll find it on <a href="../">antinfo.saglabs.dev</a>.</p>
+    </div></details>
+    <details><summary>Does Antinfo collect my data?{{i:chevron-down}}</summary><div class="a">
+     <p>No. There's no account and no telemetry. Your history, bookmarks and settings stay on your Mac, and saved passwords go in the Mac's own keychain.</p>
+     <p>Anything that connects to the internet by itself, such as checking for updates, is explained in Settings and can be turned off.</p>
+    </div></details>
+    <details><summary>A website doesn't work properly in Antinfo.{{i:chevron-down}}</summary><div class="a">
+     <p>Blocking trackers can now and then stop part of a site from working. Click the <b>shield</b> in the address bar, turn protection off for that site, and reload the page.</p>
+     <p>If that fixes it, write to us with the site's address, so we can fix it for everyone.</p>
+    </div></details>
+    <details><summary>How do I remove a feature I don't use?{{i:chevron-down}}</summary><div class="a">
+     <p>Open Settings with <b>⌘,</b> and go to <b>Features</b>. Each feature says what it does and has an <b>Uninstall</b> button. Install it again any time and it comes back as it was.</p>
+    </div></details>
+    <details><summary>How do I bring my bookmarks over?{{i:chevron-down}}</summary><div class="a">
+     <p>In Settings, open <b>General</b> and choose <b>Import from Another Browser</b>. It brings bookmarks and history over from Chrome, Edge, Brave, Arc, Firefox, Safari and more, whenever you like.</p>
+    </div></details>
+    <details><summary>How do I use the AI Assistant?{{i:chevron-down}}</summary><div class="a">
+     <p>The AI Assistant uses a model on your own Mac. Install Ollama or LM Studio and download a model with it, then press <b>⌘J</b> beside any page. Nothing from the page leaves your Mac.</p>
+    </div></details>
+    <details><summary>How do updates work?{{i:chevron-down}}</summary><div class="a">
+     <p>Antinfo checks for a new version every few hours, checks its signature, and gets it ready. It's installed the next time you open Antinfo, or straight away if you click <b>Restart</b>. You can turn this off in Settings, under <b>General</b> &gt; <b>Updates</b>.</p>
+    </div></details>
+   </div>
+  </section>
+
+  <section class="write" aria-labelledby="write-title">
+   <h2 id="write-title">Write to us</h2>
+   <p>Didn't find your answer? Tell us what happened, and we'll reply by email.</p>
+   <form id="support-form" data-to="support@saglabs.dev" data-site="antinfo.saglabs.dev" novalidate>
+    <label for="support-topic">What's it about?
+     <select id="support-topic">
+      <option>Question about Antinfo</option>
+      <option>Something isn't working</option>
+      <option>A website doesn't work properly</option>
+      <option>Idea for a feature</option>
+      <option>Privacy question</option>
+      <option>Something else</option>
+     </select>
+    </label>
+    <label for="support-message">Your message
+     <textarea id="support-message" required placeholder="What happened, and what did you expect to happen?"></textarea>
+    </label>
+    <label for="support-name"><span>Your name <small>Optional</small></span>
+     <input id="support-name" autocomplete="name">
+    </label>
+    <label for="support-version"><span>Antinfo version <small>Optional, if you know it</small></span>
+     <input id="support-version" autocomplete="off" inputmode="decimal">
+    </label>
+    <button class="btn main" type="submit">{{i:mail}}Open in my email app</button>
+    <p class="status" id="support-status" role="status" aria-live="polite"></p>
+    <div class="done" id="support-done" hidden>
+     <p>Your email app should open with the message ready to send. If it didn't, copy the message and send it to support@saglabs.dev from any email account.</p>
+     <label for="support-text">Your message<textarea id="support-text" readonly></textarea></label>
+     <button class="btn ghost" type="button" data-copy="message">{{i:copy}}Copy message</button>
+    </div>
+   </form>
+   <p class="addr">Or write to <code>support@saglabs.dev</code><button class="btn ghost" type="button" data-copy="address">{{i:copy}}Copy address</button></p>
+   <p class="fine">Please never send passwords or verification codes. We'll never ask for them.</p>
+  </section>
+ </div>
+</main>
+
+<footer><div class="in"><span>Antinfo is made by <a href="https://saglabs.dev/">SAG Labs</a>.</span><span>© 2026 SAG Labs</span></div></footer>
+
+<script src="../support.js" defer></script>
+</body>
+</html>

@@ -22,7 +22,11 @@ domains are set up: [DEPLOY.md](DEPLOY.md).
   Antinfo is "Coming soon for Mac" until there's a public download.
 - **No feature count**, and the AI wording "100% private, on-device AI." is kept exactly as it is
   in the app.
-- No email addresses or tokens on the pages, and nothing secret in this repository: it's public.
+- The only email address on the pages is `support@saglabs.dev`, which Namecheap forwards. No
+  tokens, and nothing secret in this repository: it's public.
+- **Support pages work without a server.** The form at `/support/` puts the message together and
+  opens it in the visitor's own email app (`source/shared/support.js`), with the address and the
+  message to copy for people who use webmail.
 
 ## Changing a page
 
