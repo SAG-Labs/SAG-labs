@@ -18,6 +18,10 @@ domains are set up: [DEPLOY.md](DEPLOY.md).
 - **No outside requests.** No analytics, no cookies, no fonts or scripts from other sites. The
   font (Instrument Sans) is served from each site's own `fonts/` folder, and each page tells the
   browser to refuse anything from another address.
+- **One form, one place it can go.** The email form on Antinfo's home page posts to Buttondown when
+  someone presses Subscribe, and that page's `form-action` rule allows `https://buttondown.com` and
+  nothing else. It has no script and no frame. If what the form does changes, change the privacy
+  note under it and the "Does this website collect anything about me?" answer too.
 - **No link to the Antinfo or Rust-Engine repositories or their releases.** Both are private.
   Antinfo is "Coming soon for Mac" until there's a public download.
 - **No feature count**, and the AI wording "100% private, on-device AI." is kept exactly as it is
@@ -42,6 +46,10 @@ Then commit `docs/` in both repositories. Without the path, Antinfo's site is bu
 
 - `source/antinfo/index.tpl.html` and `source/saglabs/index.tpl.html` are the two home pages;
   each folder also has its 404 page, icons, link-preview picture (`og.png`) and `CNAME` file.
+- `source/antinfo/feed.xml` is the announcements feed. The note at its top says how to add one.
+- `source/waitlist.json` holds the username of the Buttondown account behind the email form. It's
+  not a secret, but never put a password or an API key there. While it's empty, the site is built
+  with the feed and without the form.
 - `source/shared/` holds what both sites use: the drawn Antinfo window (`window.html` and
   `window.css`), the clock script (`site.js`), the Antinfo logo and the fonts.
 - `{{i:name}}` in a template is a [Lucide](https://lucide.dev) line icon. To use a new one, see

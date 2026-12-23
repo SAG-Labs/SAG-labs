@@ -9,6 +9,7 @@
 <meta name="description" content="Answers to common questions about Antinfo, the private, fast browser for the Mac, and a way to write to us.">
 <link rel="canonical" href="https://antinfo.saglabs.dev/support/">
 <meta name="theme-color" content="#0f0f12">
+<link rel="alternate" type="application/atom+xml" title="Antinfo announcements" href="../feed.xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
@@ -37,10 +38,16 @@ nav .home{--logo-h:44px}
    <div class="qs">
     <details><summary>When can I get Antinfo?{{i:chevron-down}}</summary><div class="a">
      <p>Antinfo is being tested now and is coming soon for Mac. There's no download yet, so a site offering one isn't us. When it's ready, you'll find it on <a href="../">antinfo.saglabs.dev</a>.</p>
+     <p>To hear about it, {{if:waitlist}}<a href="../#soon">join the email list</a> or {{end}}follow the <a href="../feed.xml">announcements feed</a> in a feed reader.</p>
     </div></details>
     <details><summary>Does Antinfo collect my data?{{i:chevron-down}}</summary><div class="a">
      <p>No. There's no account and no telemetry. Your history, bookmarks and settings stay on your Mac, and saved passwords go in the Mac's own keychain.</p>
      <p>Anything that connects to the internet by itself, such as checking for updates, is explained in Settings and can be turned off.</p>
+    </div></details>
+    <details><summary>Does this website collect anything about me?{{i:chevron-down}}</summary><div class="a">
+     <p>{{if:waitlist}}Only what you give it. There are no cookies, no analytics and nothing loaded from other sites. If you join the email list, your address goes to Buttondown, the service that sends our emails, which also keeps the IP address you signed up from. We use the list only to tell you about the beta and the launch, and delete it after launch unless you choose to stay.{{else}}We don't collect anything. There are no cookies, no analytics and nothing loaded from other sites.{{end}}</p>
+     <p>The form on this page sends nothing by itself: it opens your own email app. If you write to us, your email is used only to answer you.</p>
+     <p>The site is hosted by GitHub, which logs visitors' IP addresses for security. We don't get those logs.</p>
     </div></details>
     <details><summary>A website doesn't work properly in Antinfo.{{i:chevron-down}}</summary><div class="a">
      <p>Blocking trackers can now and then stop part of a site from working. Click the <b>shield</b> in the address bar, turn protection off for that site, and reload the page.</p>

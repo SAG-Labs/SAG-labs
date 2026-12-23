@@ -11,6 +11,11 @@
 // {{i:name}} becomes the Lucide line icon of that name, from source/icons.json. Every other
 // file in a site's folder, and the shared fonts, script and logo, are copied as they are.
 // To add an icon, run tools/add-icons.mjs (see the note at its top).
+//
+// The email form on Antinfo's site needs the username of the Buttondown account that sends the
+// emails, in source/waitlist.json. {{v:buttondown}} becomes that username. While it's empty,
+// {{if:waitlist}} blocks are left out (their {{else}} part is used instead), so the site is never
+// published with a form that goes nowhere.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +23,11 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const ICONS = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8'));
+const BUTTONDOWN = JSON.parse(readFileSync(join(here, 'waitlist.json'), 'utf8')).buttondownUsername;
+if (!/^[\w-]*$/.test(BUTTONDOWN)) {
+  console.error('source/waitlist.json: write only the Buttondown username, not an address or a link.');
+  process.exit(1);
+}
 const SHARED = ['site.js', 'support.js', 'antinfo-logo.svg'];
 const SITES = [
   { domain: 'antinfo.saglabs.dev', dir: 'antinfo', out: process.argv[2] || join(root, 'build', 'antinfo.saglabs.dev') },
@@ -32,6 +42,8 @@ const icon = (name) => {
     + ICONS[name] + '</svg>';
 };
 const render = (text) => text
+  .replace(/\{\{if:waitlist\}\}([\s\S]*?)(?:\{\{else\}\}([\s\S]*?))?\{\{end\}\}/g, (_, yes, no = '') => (BUTTONDOWN ? yes : no))
+  .replace(/\{\{v:buttondown\}\}/g, BUTTONDOWN)
   .replace(/\{\{p:([\w.-]+)\}\}/g, (_, f) => readFileSync(join(here, 'shared', f), 'utf8'))
   .replace(/\{\{i:([a-z0-9-]+)\}\}/g, (_, n) => icon(n));
 

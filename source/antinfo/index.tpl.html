@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action {{if:waitlist}}https://buttondown.com{{else}}'none'{{end}}">
 <meta name="referrer" content="no-referrer">
 <title>Antinfo: a private, fast browser for your Mac</title>
 <meta name="description" content="Antinfo is a private, fast browser for the Mac from SAG Labs. It blocks trackers inside the web engine, puts your tabs in a calm sidebar, and lets you uninstall the features you don't need. Coming soon.">
@@ -18,6 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Antinfo announcements" href="feed.xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -168,6 +169,21 @@ nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .end .in{max-width:760px}
 .end .lede{margin-inline:auto}
 .end .logo{height:clamp(64px,9vw,104px);width:auto;margin-bottom:28px}
+.join{max-width:600px;margin:clamp(32px,4vw,48px) auto 0;padding:clamp(20px,3vw,32px);text-align:left;background:rgba(15,15,18,.72);border:1px solid rgba(255,255,255,.1);border-radius:18px}
+.join h3{font-size:22px;letter-spacing:-.015em}
+.join p{color:var(--ink2);font-size:15px;margin-top:8px}
+.join form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin-top:20px}
+.join label{grid-column:1/-1;font-size:14px;font-weight:600}
+.join input[type=email]{font:16px/1.4 var(--bf);color:var(--ink);background:#121216;border:1px solid rgba(255,255,255,.28);border-radius:10px;min-height:44px;padding:9px 12px;width:100%}
+.join input::placeholder{color:var(--ink3);opacity:1}
+.join .btn{border:0;font-family:inherit;cursor:pointer}
+.join input:focus-visible,.join .btn:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.join .fine{font-size:13.5px;line-height:1.6;margin-top:16px}
+.join .fine+.fine{margin-top:10px}
+.join .rss{display:flex;gap:12px;align-items:flex-start}
+.join form~.rss{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.join .rss svg{color:var(--sky);margin-top:3px}
+.join .rss a{overflow-wrap:anywhere}
 footer{padding:28px max(5vw,16px);color:var(--ink3);font-size:14px;border-top:1px solid var(--line);background:var(--bg)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
@@ -184,6 +200,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  .grid,.g4{grid-template-columns:minmax(0,1fr)}
  nav .links{display:none}
  .ntp .hints{display:none}
+ .join form{grid-template-columns:minmax(0,1fr)}
+ .join .btn{justify-content:center;margin-top:4px}
 }
 @media(prefers-reduced-motion:no-preference){.btn,nav .links a{transition:background .15s,filter .15s}}
 </style>
@@ -382,6 +400,23 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <img class="logo" src="antinfo-logo.svg" alt="Antinfo by SAG Labs">
   <h2>Coming soon for Mac.</h2>
   <p class="lede">Antinfo is being tested now and will be ready to download soon. When it launches, its code will be published under the GNU GPL, so anyone can read it, build it and check exactly what it does.</p>
+  <div class="join">
+{{if:waitlist}}   <h3 id="join-title">Be first to try it.</h3>
+   <p>Leave your email and we'll write to you twice at most: when the beta opens, with the first places going to this list, and when Antinfo launches. Before that, you'll get one email to confirm your address.</p>
+   <form action="https://buttondown.com/api/emails/embed-subscribe/{{v:buttondown}}" method="post" aria-labelledby="join-title">
+    <label for="join-email">Email address</label>
+    <input id="join-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="join-privacy">
+    <input type="hidden" name="embed" value="1">
+    <button class="btn main" type="submit">Subscribe</button>
+   </form>
+   <div id="join-privacy">
+    <p class="fine">Your address goes to Buttondown, the service that sends our emails, only when you press Subscribe. Buttondown also keeps the IP address you signed up from (<a href="https://buttondown.com/legal/privacy">its privacy policy</a>). We don't track whether you open our emails or click their links.</p>
+    <p class="fine">Every email has an unsubscribe link, and support@saglabs.dev will delete your address if you ask. The list is for people 18 and over, and we delete it after launch unless you choose to stay.</p>
+   </div>
+   <p class="rss">{{i:rss}}<span>Rather not give an email? Follow the announcements in any feed reader: <a href="feed.xml">antinfo.saglabs.dev/feed.xml</a></span></p>
+{{else}}   <h3>Hear when it's ready.</h3>
+   <p class="rss">{{i:rss}}<span>Follow the announcements in any feed reader: <a href="feed.xml">antinfo.saglabs.dev/feed.xml</a></span></p>
+{{end}}  </div>
  </div>
 </section>
 
