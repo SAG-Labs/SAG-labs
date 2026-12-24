@@ -47,6 +47,8 @@ Then commit `docs/` in both repositories. Without the path, Antinfo's site is bu
 - `source/antinfo/index.tpl.html` and `source/saglabs/index.tpl.html` are the two home pages;
   each folder also has its 404 page, icons, link-preview picture (`og.png`) and `CNAME` file.
 - `source/antinfo/feed.xml` is the announcements feed. The note at its top says how to add one.
+- `source/antinfo/thanks/` is the page people land on after they press Subscribe. It asks them to
+  open the confirmation email. Search engines are told to leave it out.
 - `source/waitlist.json` holds the username of the Buttondown account behind the email form. It's
   not a secret, but never put a password or an API key there. While it's empty, the site is built
   with the feed and without the form.
