@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Antinfo announcements</title>
+<meta name="description" content="News about Antinfo, the private, fast browser for the Mac: when the beta opens, and when it's ready to download.">
+<link rel="canonical" href="https://antinfo.saglabs.dev/news/">
+<meta name="theme-color" content="#0f0f12">
+<link rel="alternate" type="application/atom+xml" title="Antinfo announcements" href="../feed.xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+{{p:support.css}}
+nav .home{--logo-h:44px}
+/* The logo already goes home, so small phones leave the Home link out. */
+@media(max-width:480px){nav .links a:first-child{display:none}}
+.news article{padding:28px 0;border-top:1px solid var(--line)}
+.news article:last-child{border-bottom:1px solid var(--line)}
+.news time{display:block;color:var(--ink3);font-size:14px;margin-bottom:8px}
+.news h2{line-height:1.15}
+.news article p{color:var(--ink2);margin-top:12px;max-width:40em}
+.write ol{margin:18px 0 0;padding-left:22px;display:grid;gap:14px;color:var(--ink2);font-size:15px}
+.write ol b{color:var(--ink);font-weight:600}
+.feed{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.feed code{font:600 14px/1.4 var(--bf);color:var(--ink);background:#121216;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.write a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top band">
+ <nav aria-label="Main">
+  <a class="home" href="../"><img src="../antinfo-logo.svg" alt="Antinfo, home" width="944" height="478"></a>
+  <div class="links"><a href="../">Home</a><a href="./" aria-current="page">Announcements</a><a href="../support/">Support</a></div>
+ </nav>
+ <div class="in">
+  <p class="kick">{{i:rss}}Announcements</p>
+  <h1>What's new with Antinfo.</h1>
+  <p class="lede">When the beta opens, and when Antinfo is ready to download, you'll read it here.</p>
+ </div>
+</header>
+
+<main class="band">
+ <div class="in body">
+  <section class="news" aria-label="Announcements">
+{{news}}  </section>
+
+  <section class="write" aria-labelledby="follow-title">
+   <h2 id="follow-title">Get new ones automatically</h2>
+   <p>These announcements are also a feed: a list that an app called a feed reader checks for you. There's no account with us, and you don't give us an email address.</p>
+   <ol>
+    <li><b>Get a feed reader.</b> <a href="https://netnewswire.com/">NetNewsWire</a> is free for Mac, iPhone and iPad, and any other feed reader works too.</li>
+    <li><b>Add this address to it.</b>
+     <div class="feed"><code id="feed-address">https://antinfo.saglabs.dev/feed.xml</code><button class="btn ghost" type="button" data-copy-from="feed-address" hidden>{{i:copy}}Copy address</button></div>
+     <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+    </li>
+   </ol>
+  </section>
+ </div>
+</main>
+
+<footer><div class="in"><span>Antinfo is made by <a href="https://saglabs.dev/">SAG Labs</a>.</span><span>© 2026 SAG Labs</span></div></footer>
+
+<script src="../news.js" defer></script>
+</body>
+</html>

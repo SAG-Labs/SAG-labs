@@ -8,7 +8,8 @@
 // repository, which GitHub Pages publishes.
 //
 // A template is any *.tpl.html file. In it, {{p:file}} pastes in source/shared/<file>, and
-// {{i:name}} becomes the Lucide line icon of that name, from source/icons.json. Every other
+// {{i:name}} becomes the Lucide line icon of that name, from source/icons.json. {{news}} becomes the
+// announcements written in source/antinfo/feed.xml. Every other
 // file in a site's folder, and the shared fonts, script and logo, are copied as they are.
 // To add an icon, run tools/add-icons.mjs (see the note at its top).
 //
@@ -34,6 +35,26 @@ const SITES = [
   { domain: 'saglabs.dev', dir: 'saglabs', out: join(root, 'docs') },
 ];
 
+// {{news}} becomes the announcements in Antinfo's feed, so a new one is written once, in feed.xml.
+const news = () => {
+  const xml = readFileSync(join(here, 'antinfo', 'feed.xml'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => {
+    const part = (re) => {
+      const found = e.match(re);
+      if (!found) throw new Error('source/antinfo/feed.xml: an <entry> has no ' + re);
+      return found[1].trim();
+    };
+    const id = part(/<id>[^<]*:([\w-]+)<\/id>/);
+    part(new RegExp('<link [^>]*href="https://antinfo\\.saglabs\\.dev/news/#(' + id + ')"'));
+    const published = part(/<published>([^<]+)<\/published>/);
+    const day = new Date(published).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'Asia/Kolkata' });
+    return `   <article id="${id}">\n    <time datetime="${published}">${day}</time>\n    <h2>${part(/<title>([^<]+)<\/title>/)}</h2>\n`
+      + `    ${part(/<content type="xhtml"><div [^>]*>([\s\S]*?)<\/div><\/content>/)}\n   </article>\n`;
+  });
+  if (!entries.length) throw new Error('source/antinfo/feed.xml has no <entry>.');
+  return entries.join('');
+};
+
 const missing = new Set();
 const icon = (name) => {
   if (!Object.hasOwn(ICONS, name)) { missing.add(name); return ''; }
@@ -44,6 +65,7 @@ const icon = (name) => {
 const render = (text) => text
   .replace(/\{\{if:waitlist\}\}([\s\S]*?)(?:\{\{else\}\}([\s\S]*?))?\{\{end\}\}/g, (_, yes, no = '') => (BUTTONDOWN ? yes : no))
   .replace(/\{\{v:buttondown\}\}/g, BUTTONDOWN)
+  .replace(/\{\{news\}\}/g, news)
   .replace(/\{\{p:([\w.-]+)\}\}/g, (_, f) => readFileSync(join(here, 'shared', f), 'utf8'))
   .replace(/\{\{i:([a-z0-9-]+)\}\}/g, (_, n) => icon(n));
 

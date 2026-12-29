@@ -15,6 +15,8 @@
 <style>
 {{p:support.css}}
 nav .home{--logo-h:44px}
+/* The logo already goes home, so small phones leave the Home link out. */
+@media(max-width:480px){nav .links a:first-child{display:none}}
 </style>
 </head>
 <body>
@@ -22,7 +24,7 @@ nav .home{--logo-h:44px}
 <header class="top band">
  <nav aria-label="Main">
   <a class="home" href="../"><img src="../antinfo-logo.svg" alt="Antinfo, home" width="944" height="478"></a>
-  <div class="links"><a href="../">Home</a><a href="./" aria-current="page">Support</a></div>
+  <div class="links"><a href="../">Home</a><a href="../news/">Announcements</a><a href="./" aria-current="page">Support</a></div>
  </nav>
  <div class="in">
   <p class="kick">{{i:life-buoy}}Support</p>
@@ -38,7 +40,7 @@ nav .home{--logo-h:44px}
    <div class="qs">
     <details><summary>When can I get Antinfo?{{i:chevron-down}}</summary><div class="a">
      <p>Antinfo is being tested now and is coming soon for Mac. There's no download yet, so a site offering one isn't us. When it's ready, you'll find it on <a href="../">antinfo.saglabs.dev</a>.</p>
-     <p>To hear about it, {{if:waitlist}}<a href="../#soon">join the email list</a> or {{end}}follow the <a href="../feed.xml">announcements feed</a> in a feed reader.</p>
+     <p>To hear about it, {{if:waitlist}}<a href="../#soon">join the email list</a> or {{end}}see the <a href="../news/">announcements</a>, which you can also follow in a feed reader.</p>
     </div></details>
     <details><summary>Does Antinfo collect my data?{{i:chevron-down}}</summary><div class="a">
      <p>No. There's no account and no telemetry. Your history and settings stay on your Mac, and saved passwords go in the Mac's own keychain.</p>

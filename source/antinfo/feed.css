@@ -1,0 +1,20 @@
+/* How feed.xml looks when someone opens it in a browser. Feed readers don't use this file. */
+@namespace atom "http://www.w3.org/2005/Atom";
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+atom|feed{color-scheme:dark;display:block;box-sizing:border-box;min-height:100vh;padding:clamp(32px,8vh,88px) max(5vw,16px);color:#f3f3f5;font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;background:radial-gradient(50% 60% at 0% 0%,rgba(255,94,98,.26),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(161,196,253,.18),transparent 70%),#0f0f12}
+atom|feed>*{display:block;max-width:640px;margin-left:auto;margin-right:auto}
+atom|id,atom|link,atom|icon,atom|author,atom|updated,atom|published,meta{display:none!important}
+atom|feed>atom|title{font:600 clamp(34px,5vw,52px)/1.08 "Instrument Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.02em}
+atom|subtitle{margin-top:14px;color:#bdbdc6;font-size:18px}
+aside{box-sizing:border-box;margin-top:32px;padding:20px 24px;border:1px solid rgba(161,196,253,.28);border-radius:14px;background:rgba(161,196,253,.08)}
+aside p{margin:0;color:#bdbdc6}
+aside strong{color:#f3f3f5;font-weight:600}
+aside p+p{margin-top:16px}
+aside a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:#f3f3f5;color:#111114;font-weight:600;font-size:15px;text-decoration:none}
+aside a:focus-visible{outline:2px solid #a1c4fd;outline-offset:3px}
+atom|entry{margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)}
+atom|entry>atom|title{display:block;font:600 24px/1.2 "Instrument Sans",-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+atom|content{display:block;margin-top:10px;color:#bdbdc6}
+atom|content p{margin:0}
+atom|content p+p{margin-top:12px}
+atom|content a{color:#f3f3f5}
