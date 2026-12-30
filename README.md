@@ -18,10 +18,12 @@ domains are set up: [DEPLOY.md](DEPLOY.md).
 - **No outside requests.** No analytics, no cookies, no fonts or scripts from other sites. The
   font (Instrument Sans) is served from each site's own `fonts/` folder, and each page tells the
   browser to refuse anything from another address.
-- **One form, one place it can go.** The email form on Antinfo's home page posts to Buttondown when
-  someone presses Subscribe, and that page's `form-action` rule allows `https://buttondown.com` and
-  nothing else. It has no script and no frame. If what the form does changes, change the privacy
-  note under it and the "Does this website collect anything about me?" answer too.
+- **No email form yet.** The templates still hold one written for Buttondown, which is switched off
+  and won't be used. When a form goes live, its page's `form-action` rule allows the one service it
+  posts to and nothing else, it has no script and no frame, and the privacy note under it and the
+  "Does this website collect anything about me?" answer say what it does.
+- **Say only what the current Antinfo does.** Check each claim against the code before it goes on a
+  page, and say when something is off until you turn it on.
 - **No link to the Antinfo or Rust-Engine repositories or their releases.** Both are private.
   Antinfo is "Coming soon for Mac" until there's a public download.
 - **No feature count**, and the AI wording "100% private, on-device AI." is kept exactly as it is
@@ -50,11 +52,10 @@ Then commit `docs/` in both repositories. Without the path, Antinfo's site is bu
   built from it. The note at its top says how to add one. `feed.css` gives the feed the site's look
   when someone opens it in a browser (CSS, because browsers are dropping XSLT). The pages link to
   `/news/`, never to the feed itself.
-- `source/antinfo/thanks/` is the page people land on after they press Subscribe. It asks them to
-  open the confirmation email. Search engines are told to leave it out.
-- `source/waitlist.json` holds the username of the Buttondown account behind the email form. It's
-  not a secret, but never put a password or an API key there. While it's empty, the site is built
-  with the feed and without the form.
+- `source/antinfo/thanks/` is the page people will land on after they press Subscribe, once there is a
+  form. It asks them to open the confirmation email. Search engines are told to leave it out.
+- `source/waitlist.json` switches the email form on. While it's empty, as now, the site is built with
+  the feed and without the form. Never put a password or an API key there.
 - `source/shared/` holds what both sites use: the drawn Antinfo window (`window.html` and
   `window.css`), the clock script (`site.js`), the Antinfo logo and the fonts.
 - `{{i:name}}` in a template is a [Lucide](https://lucide.dev) line icon. To use a new one, see

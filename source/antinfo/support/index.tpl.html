@@ -43,8 +43,9 @@ nav .home{--logo-h:44px}
      <p>To hear about it, {{if:waitlist}}<a href="../#soon">join the email list</a> or {{end}}see the <a href="../news/">announcements</a>, which you can also follow in a feed reader.</p>
     </div></details>
     <details><summary>Does Antinfo collect my data?{{i:chevron-down}}</summary><div class="a">
-     <p>No. There's no account and no telemetry. Your history and settings stay on your Mac, and saved passwords go in the Mac's own keychain.</p>
-     <p>Anything that connects to the internet by itself, such as checking for updates, is explained in Settings and can be turned off.</p>
+     <p>No. There's no account and no telemetry. Your history and settings stay on your Mac unless you set up Sync, and saved passwords go in the Mac's own keychain.</p>
+     <p>A few things connect to the internet by themselves. Antinfo checks for updates, looks for a newer list of its search shortcuts at most once a week, and asks the sites you open for their icons. Each of these is explained in Settings and can be turned off. Features such as Feeds connect only once you set them up.</p>
+      <p>The Mac's web engine, WebKit, also has its own warning for fraudulent websites. It may check with a safe browsing service, and Antinfo doesn't have a switch for it yet.</p>
     </div></details>
     <details><summary>Does this website collect anything about me?{{i:chevron-down}}</summary><div class="a">
      <p>{{if:waitlist}}Only what you give it. There are no cookies, no analytics and nothing loaded from other sites. If you join the email list, your address goes to Buttondown, the service that sends our emails, which also keeps the IP address you signed up from. We use the list only to tell you about the beta and the launch, and delete it after launch unless you choose to stay.{{else}}We don't collect anything. There are no cookies, no analytics and nothing loaded from other sites.{{end}}</p>
@@ -56,14 +57,16 @@ nav .home{--logo-h:44px}
      <p>If that fixes it, write to us with the site's address, so we can fix it for everyone.</p>
     </div></details>
     <details><summary>How do I remove a feature I don't use?{{i:chevron-down}}</summary><div class="a">
-     <p>Open Settings with <b>⌘,</b> and go to <b>Features</b>. Each feature says what it does and has an <b>Uninstall</b> button. Install it again any time and it comes back as it was.</p>
+     <p>Open Settings with <b>⌘,</b> and go to <b>Features</b>. Each feature says what it does and has an <b>Uninstall</b> button. Some need Antinfo to restart before they stop completely.</p>
+      <p>What a feature saved stays on your Mac until you delete it, so when you install it again it comes back as it was.</p>
     </div></details>
     <details><summary>What can I bring over from my other browser?{{i:chevron-down}}</summary><div class="a">
      <p>In Settings, open <b>General</b> and choose <b>Import from Another Browser</b>. It brings your history over from Chrome, Edge, Brave, Arc, Firefox, Safari and more, whenever you like. From Arc, your spaces and pinned tabs come too.</p>
      <p>Antinfo doesn't have bookmarks. To keep a website close, pin its tab in the sidebar.</p>
     </div></details>
     <details><summary>How do I use the AI Assistant?{{i:chevron-down}}</summary><div class="a">
-     <p>The AI Assistant uses a model on your own Mac. Install Ollama or LM Studio and download a model with it, then press <b>⌘J</b> beside any page. Nothing from the page leaves your Mac.</p>
+     <p>The AI Assistant uses a model on your own Mac. Install Ollama or LM Studio and download a model with it, then press <b>⌘J</b> beside any page.</p>
+      <p>While the model runs on your Mac, which is how Antinfo is set up, nothing from the page leaves it. If you choose one of Ollama's cloud models, or a model on another computer, your questions and the page's text are sent there.</p>
     </div></details>
     <details><summary>How do updates work?{{i:chevron-down}}</summary><div class="a">
      <p>Antinfo checks for a new version every few hours, checks its signature, and gets it ready. It's installed the next time you open Antinfo, or straight away if you click <b>Restart</b>. You can turn this off in Settings, under <b>General</b> &gt; <b>Updates</b>.</p>

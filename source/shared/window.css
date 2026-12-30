@@ -19,6 +19,8 @@
 .grp{display:flex;align-items:center;gap:.6em;font-size:.82em;color:rgba(255,255,255,.62);padding:.9em .75em .35em;font-weight:600}
 .grp .d{width:.6em;height:.6em;border-radius:50%;background:var(--gold)}
 .grp svg{margin-left:auto}
+.grpt{position:relative}
+.grpt::before{content:"";position:absolute;left:-.35em;top:.4em;bottom:.4em;width:2px;border-radius:1px;background:var(--gold);opacity:.55}
 .dock{margin-top:auto;display:grid;grid-template-columns:2em 1fr 2em;align-items:center;padding:.7em .3em 0;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
 .dock .sp{display:flex;justify-content:center;gap:.35em}
 .dock .sp b{display:grid;place-items:center;width:2em;height:2em;border-radius:.5em}

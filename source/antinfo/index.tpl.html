@@ -97,6 +97,7 @@ nav .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .item svg{grid-row:span 2;margin-top:1px;color:var(--sky)}
 .item p{color:var(--ink2);font-size:15px;line-height:1.55}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.need{margin-top:40px}
 
 /* speed */
 .tabs{list-style:none;margin:16px 0 0;padding:0}
@@ -225,9 +226,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <a class="btn ghost" href="#soon">When can I get it?</a>
    </div>
    <ul class="facts">
-    <li>{{i:shield-check}}Trackers are blocked inside the web engine, so the request is never made</li>
+    <li>{{i:shield-check}}Known trackers are blocked inside the web engine, so the request is never made</li>
     <li>{{i:layout-grid}}Uninstall the features you don't need, right from Settings</li>
-    <li>{{i:zap}}Written in Rust, on the Mac's own WebKit engine</li>
+    <li>{{i:zap}}Built with Rust, on the Mac's own WebKit engine</li>
    </ul>
   </div>
   <figure class="shot" role="img" aria-label="The Antinfo window: tabs in a colored sidebar on the left, the address bar on top, and the new tab page with a large clock.">
@@ -242,13 +243,13 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <div>
     <p class="kick">{{i:shield}}Privacy</p>
     <h2>Trackers are stopped before they load.</h2>
-    <p class="lede">Antinfo blocks ads and trackers inside the Mac's own web engine, so a blocked request is never sent at all. Pick how strict it is: Basic uses Antinfo's own list with nothing to download, and Standard adds EasyList and EasyPrivacy, the lists uBlock Origin uses.</p>
+    <p class="lede">Antinfo blocks known ads and trackers inside the Mac's own web engine, so a blocked request is never sent at all. You start on Basic, which is Antinfo's own list, with nothing to download. Standard blocks more: it downloads EasyList and EasyPrivacy, the lists uBlock Origin uses, and keeps them up to date.</p>
     <p class="lede">Your history and saved sessions are kept on your Mac. Nothing is synced unless you set it up, and search suggestions stay off until you turn them on.</p>
    </div>
    <div class="panel">
     <p class="ph">{{i:globe}}A news article, as Antinfo loads it</p>
-    <div class="seg" aria-label="Blocking Strength"><span>Off</span><span>Basic</span><span class="on">Standard</span><span>Strict</span></div>
-    <p class="segnote">Blocking Strength, in Settings</p>
+    <div class="seg" aria-label="Blocking Strength"><span>Off</span><span class="on">Basic</span><span>Standard</span><span>Strict</span></div>
+    <p class="segnote">Blocking Strength, in Settings. Basic is what you start with.</p>
     <ul class="reqs">
      <li>{{i:file-text}}<span>The article's text and pictures</span><em>Loaded</em></li>
      <li>{{i:type}}<span>The site's own fonts</span><em>Loaded</em></li>
@@ -257,19 +258,19 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <li class="b">{{i:ban}}<span>Social media tracker</span><em>Never sent</em></li>
      <li class="b">{{i:cookie}}<span>"Accept cookies" banner</span><em>Hidden</em></li>
     </ul>
-    <p class="tally"><span>Example page</span><span><b>4</b> blocked here</span></p>
+    <p class="tally"><span>Example page</span><span><b>3</b> requests blocked</span></p>
    </div>
   </div>
   <div class="grid">
    <div class="item">{{i:cookie}}<h3>Hide Cookie Popups</h3><p>"Accept cookies" banners are hidden, and empty ad spaces are cleaned up.</p></div>
-   <div class="item">{{i:eye-off}}<h3>Fingerprinting Protection</h3><p>Adds a little noise to canvas, audio and WebGL, so sites can't single you out.</p></div>
+   <div class="item">{{i:eye-off}}<h3>Fingerprinting Protection</h3><p>Slightly changes what sites can read about your Mac's drawing and sound, which makes it harder to recognize you without cookies.</p></div>
    <div class="item">{{i:lock}}<h3>HTTPS-Only Mode</h3><p>Sites load over a secure connection, with a warning before one that can't.</p></div>
    <div class="item">{{i:link}}<h3>Skip Tracking Redirects</h3><p>Links that pass through Facebook, Google or Reddit tracking pages go straight to the site.</p></div>
    <div class="item">{{i:key-round}}<h3>Passwords in your keychain</h3><p>Sign-ins are saved in the Mac's own keychain, with strong passwords and two-factor codes.</p></div>
    <div class="item">{{i:lock-keyhole}}<h3>Lock Private Windows</h3><p>Private windows lock when you've been away, and unlock with Touch ID or your Mac's password.</p></div>
-   <div class="item">{{i:hat-glasses}}<h3>Global Privacy Control</h3><p>Tells every site you visit not to sell or share your data.</p></div>
+   <div class="item">{{i:hat-glasses}}<h3>Global Privacy Control</h3><p>Asks every site you visit not to sell or share your data, with a signal its pages can read.</p></div>
    <div class="item">{{i:shield-check}}<h3>Privacy Report</h3><p>See what was blocked on each site, and turn protection off for one site if it breaks.</p></div>
-   <div class="item">{{i:trash-2}}<h3>Forget Sites When Closed</h3><p>Chosen sites lose their cookies and data as soon as you close them.</p></div>
+   <div class="item">{{i:trash-2}}<h3>Forget Sites When Closed</h3><p>Sites you choose lose their cookies and data a few seconds after you close them.</p></div>
   </div>
  </div>
 </section>
@@ -279,9 +280,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div>
    <p class="kick">{{i:zap}}Speed</p>
    <h2>Tabs you aren't using go to sleep.</h2>
-   <p class="lede">Antinfo runs on the Mac's own WebKit engine, so there's no second browser engine running beside your apps. The browser itself is written in Rust, and its interface is plain HTML, CSS and JavaScript. Tabs you haven't looked at for a while sleep and free their memory, and wake the moment you click them.</p>
+   <p class="lede">Antinfo runs on the Mac's own WebKit engine, so there's no second browser engine running beside your apps. The browser itself is written in Rust, and its interface is plain HTML, CSS and JavaScript. Tabs you haven't looked at for 30 minutes, or a time you choose, go to sleep and free their memory. They load again when you open them.</p>
    <ul class="pts">
-    <li class="item">{{i:sun-dim}}<h3>Battery Saver</h3><p>On battery, tabs you haven't used for five minutes sleep, and videos wait for you to press play.</p></li>
+    <li class="item">{{i:sun-dim}}<h3>Battery Saver</h3><p>When your battery is at 20% or less, or in Low Power Mode, tabs sleep after five minutes and videos wait for you to press play.</p></li>
     <li class="item">{{i:activity}}<h3>Task Manager and Activity</h3><p>See what each tab uses. Every number is measured by your computer, not guessed.</p></li>
     <li class="item">{{i:sliders-horizontal}}<h3>Honest limits</h3><p>Optional caps on memory, processor and network use, each one clear about what it can't do. All off until you choose.</p></li>
    </ul>
@@ -296,7 +297,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <li class="zz"><b class="fav" style="--c:#7c5cff">H</b><span>Places to stay</span><em>{{i:moon}}Asleep</em></li>
     <li class="zz"><b class="fav" style="--c:#b45309">W</b><span>Weekly planner</span><em>{{i:moon}}Asleep</em></li>
    </ul>
-   <p class="note">Sleeping tabs keep their place in the sidebar and load again when you open them. Sites you choose can stay awake.</p>
+   <p class="note">Sleeping tabs keep their place in the sidebar. They load again from the start when you open them, so anything half-typed is lost. Sites you choose can stay awake.</p>
   </div>
  </div>
 </section>
@@ -306,7 +307,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="head head2">
    <div><p class="kick">{{i:palette}}Make it yours</p>
    <h2>Keep what you use. Uninstall the rest.</h2></div>
-   <p class="lede">Almost everything in Antinfo is a feature you can uninstall from Settings. An uninstalled feature leaves the whole browser: no buttons, no menu items, nothing running in the background. Install it again and it comes back as it was.</p>
+   <p class="lede">Most of what Antinfo does comes as features you can uninstall from Settings. An uninstalled feature's buttons, menu items and shortcuts go, and it stops working in the background. Some need a restart to finish. Install one again and it comes back as it was.</p>
   </div>
   <div class="three">
    <div class="col">
@@ -320,7 +321,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    </div>
    <div class="col">
     <h3>Two pages at once</h3>
-    <p>Split View puts two tabs side by side with a divider you can drag, and side panels keep chat or music open next to them.</p>
+    <p>Split View puts two tabs side by side with a divider you can drag, and a side panel can keep a chat or music open next to them.</p>
     <div class="vis" aria-hidden="true"><div class="split">
      <div class="s-sb"><i class="on"></i><i></i><i></i></div>
      <div class="s-pg"><b>Tab one</b><i></i><i></i><i class="w"></i></div>
@@ -336,7 +337,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
      <ul class="feat">
       <li><b>AI Assistant</b><small>Ask any page a question with ⌘J</small><u>Uninstall</u></li>
       <li><b>Web Panels</b><small>Side panels for chat or music</small><u>Uninstall</u></li>
-      <li><b>Automatic Updates</b><small>Antinfo keeps itself up to date</small><u>Uninstall</u></li>
+      <li><b>Split View</b><small>Two or more pages at once</small><u>Uninstall</u></li>
       <li><b>Translate Page</b><small>Not installed. Translates on your Mac</small><u class="add">Install</u></li>
      </ul>
     </div>
@@ -348,7 +349,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band" id="ai">
  <div class="in two">
   <div class="panel ai" aria-label="Example of the AI panel">
-   <div class="aih">{{i:sparkles}}<div><b>Antinfo Local AI</b><small><span class="ok"></span>llama3.2, running on this Mac</small></div></div>
+   <div class="aih">{{i:sparkles}}<div><b>Antinfo Local AI</b><small><span class="ok"></span>Ready · llama3.2</small></div></div>
    <div class="chips"><span>Summarize Page</span><span>Key Takeaways</span><span>Explain Simply</span></div>
    <p class="ctx"><span class="ok"></span>Page Context: <b>Sourdough for beginners</b></p>
    <div class="msgs">
@@ -364,7 +365,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <ul class="ticks">
     <li>{{i:check}}<span>Open it with ⌘J beside any page. Each tab keeps its own conversation.</span></li>
     <li>{{i:check}}<span>Select text on the page to ask about just that part.</span></li>
-    <li>{{i:check}}<span>Works with a model on your Mac, through Ollama or LM Studio.</span></li>
+    <li>{{i:check}}<span>Uses a model you install on your Mac, with Ollama or LM Studio.</span></li>
    </ul>
    <p class="note">The conversation on the left is an example.</p>
   </div>
@@ -375,23 +376,24 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  <div class="in">
   <div class="head head2">
    <div><p class="kick">{{i:layout-grid}}Big features</p>
-   <h2>Everything you'd want from a modern browser.</h2></div>
-   <p class="lede">Split screens, side panels, tab groups and updates that look after themselves, all built in. Nearly all of them can be uninstalled too, if you'd rather not have them.</p>
+   <h2>What else Antinfo can do.</h2></div>
+   <p class="lede">Split screens, side panels, tab groups and more. Each one is a feature you can uninstall, apart from updates, which have their own switch in Settings.</p>
   </div>
   <div class="grid g4">
-   <div class="item">{{i:columns-2}}<h3>Split View</h3><p>Two, three or four tabs side by side, with dividers you can drag.</p></div>
+   <div class="item">{{i:columns-2}}<h3>Split View</h3><p>Two, three or four tabs on screen at once: side by side, stacked or in a grid.</p></div>
    <div class="item">{{i:panel-right}}<h3>Web Panels</h3><p>Pin a chat app or a music player to the sidebar. It opens in a column next to your tabs and stays put while you switch.</p></div>
    <div class="item">{{i:folder}}<h3>Tab Groups</h3><p>Named, colored groups of tabs in each workspace, which fold away when you're done.</p></div>
    <div class="item">{{i:refresh-cw}}<h3>Automatic Updates</h3><p>Antinfo checks for a new version every few hours, checks its signature, and has it ready the next time you open it.</p></div>
    <div class="item">{{i:book-open-text}}<h3>Reader</h3><p>Just the article, in the font, size and color you like. It can open by itself on sites you choose.</p></div>
    <div class="item">{{i:users}}<h3>Profiles</h3><p>A separate Antinfo for each person on a shared Mac, with their own tabs, history, passwords and settings.</p></div>
-   <div class="item">{{i:puzzle}}<h3>Extensions</h3><p>Add features from an extension file. Antinfo tells you in plain words which sites one can read and change first.</p></div>
-   <div class="item">{{i:languages}}<h3>Translate Page</h3><p>Read a page in your language, translated on your Mac. Nothing from the page is sent anywhere.</p></div>
+   <div class="item">{{i:puzzle}}<h3>Extensions</h3><p>Add features from an Antinfo extension file, after Antinfo tells you in plain words which sites it can read and change. Chrome, Firefox and Safari extensions don't work.</p></div>
+   <div class="item">{{i:languages}}<h3>Translate Page</h3><p>Install it to read pages in your language, translated on your Mac. Each language is downloaded once, from Mozilla, and nothing from the page is sent anywhere.</p></div>
    <div class="item">{{i:search}}<h3>Command Palette</h3><p>⌘K finds any open tab, page from your history or browser command, from one box.</p></div>
    <div class="item">{{i:download}}<h3>Import from Another Browser</h3><p>Bring your history over from Chrome, Arc, Firefox, Safari and more, whenever you like. From Arc, your spaces and pinned tabs come too.</p></div>
-   <div class="item">{{i:archive}}<h3>Session Vault</h3><p>Save a workspace's tabs under a name and open them all again later. Idle tabs can move there by themselves.</p></div>
-   <div class="item">{{i:folder-open}}<h3>Sync Through a Folder</h3><p>See the tabs open on your other computers and send a tab to another one, through a cloud folder you already use.</p></div>
+   <div class="item">{{i:archive}}<h3>Vault</h3><p>Save a workspace's tabs under a name and open them all again later. If you turn it on, idle tabs move there by themselves.</p></div>
+   <div class="item">{{i:folder-open}}<h3>Sync</h3><p>Take your tabs, history, notes and settings to another computer. Move a file yourself, or use a cloud folder such as iCloud Drive, locked with your passphrase first. Passwords never go.</p></div>
   </div>
+  <p class="note need">Having more than one profile, separate sign-ins for each workspace, and the network limit need macOS 14 or later.</p>
  </div>
 </section>
 
